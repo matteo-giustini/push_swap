@@ -43,17 +43,6 @@ char	*ft_substr(char const *s, unsigned int start, int len)
 	return (sub);
 }
 
-void	*free_matrix(char **mtrx, int j)
-{
-	while (j > 0)
-	{
-		j--;
-		free(mtrx[j]);
-	}
-	free(mtrx);
-	return (NULL);
-}
-
 void	*fill_words(char **mtrx, char const *s, char c)
 {
 	int	i;
@@ -73,7 +62,7 @@ void	*fill_words(char **mtrx, char const *s, char c)
 			i++;
 		mtrx[j] = ft_substr(s, start, i - start);
 		if (!mtrx[j])
-			return (free_matrix(mtrx, j));
+			return (free_mtrx(mtrx, j));
 		j++;
 	}
 	mtrx[j] = NULL;
@@ -87,11 +76,11 @@ char **split (char *s, char c)
 
     if (!s)
         return NULL;
-    dim = count_words(s);
+    dim = count_words(s, c);
     mtrx = malloc(sizeof(char *) * (dim + 1));
     if (mtrx)
         return NULL;
-    if (fill_words(mtrx, s))
+    if (fill_words(mtrx, s, c))
         return NULL;
     return (mtrx);
 }

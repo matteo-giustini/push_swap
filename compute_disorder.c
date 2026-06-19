@@ -6,7 +6,7 @@
 /*   By: gleccia <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 12:40:56 by gleccia           #+#    #+#             */
-/*   Updated: 2026/06/19 12:53:56 by gleccia          ###   ########.fr       */
+/*   Updated: 2026/06/19 13:36:38 by gleccia          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ double compute_disorder(t_stack_node *stack_a)
 	t_stack_node *runner;
 	double	mistakes;
 	double	total_pairs;
+	double	disorder;
 
 	if (!stack_s || !stack_a->next) //base check
 		return (0.0);
@@ -30,11 +31,12 @@ double compute_disorder(t_stack_node *stack_a)
 		while (runner != NULL) //cosntant compare ">" and "++" mstkes
 		{
 			total_pairs++;
-			if (current->value > runner->value)
+			if (current->nb > runner->nb)
 				mistakes++;
 			runner = runner->next;
 		}
 		current = current->next;
 	}
-	return (mistakes / total_pairs); //entropy value 0 >= x <= 1
+	disorder = mistakes / total_pairs;
+	return (disorder); //entropy value 0 >= x <= 1
 }

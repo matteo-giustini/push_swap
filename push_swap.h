@@ -6,7 +6,7 @@
 /*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 11:19:55 by mgiustin          #+#    #+#             */
-/*   Updated: 2026/06/19 13:35:44 by gleccia          ###   ########.fr       */
+/*   Updated: 2026/06/20 04:36:45 by gleccia          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,17 @@ typedef struct s_config //setting strategy && switch 1/0 (bool) per la bench
 {
 	t_strategy	strategy;
 	bool		bench;
+	int		sa_count;
+	int		sb_count;
+	int		ss_count;
+	int		pa_count;
+	int		pb_count;
+	int		ra_count;
+	int		rb_count;
+	int		rr_count;
+	int		rra_count;
+	int		rrb_count;
+	int		rrr_count;
 }	t_config;
 
 typedef struct s_stack_node
@@ -51,5 +62,8 @@ void error(void);
 static long	ft_atol(const char *str);
 void	free_matrix(char **argv);
 void	stack_init(t_stack_node **a, char **argv, bool flag_argc_2);
-
+int	ft_strncmp(const char *s1, const char *s2, sieze_t n);
+void	parse_flags(int argc, char **argv, t_config *config);
+double	compute_disorder(t_stack_node *stack_a);
+void	write_op(char *op, t_config *config);
 #endif

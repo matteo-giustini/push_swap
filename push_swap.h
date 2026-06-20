@@ -66,4 +66,8 @@ int	ft_strncmp(const char *s1, const char *s2, sieze_t n);
 void	parse_flags(int argc, char **argv, t_config *config);
 double	compute_disorder(t_stack_node *stack_a);
 void	write_op(char *op, t_config *config);
+void	print_benchmark(t_stack_node *initial_stack, t_config *config);
+void    print_disorder_percent(t_stack_node *stack_a);
+void    print_nbr_err(int n);
+void    print_str_err(char *str);
 #endif

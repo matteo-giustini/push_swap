@@ -13,5 +13,5 @@ void main(int argc, char **argv)
         errror();
     else if (argc == 2)
         argv = split(argv[1], ' ');
-    stack_init(&a, argv + 1, 2 == argc);
+    stack_init(&a, argv + 1, argc == 2);
 }

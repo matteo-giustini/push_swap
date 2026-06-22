@@ -29,6 +29,7 @@ typedef struct s_config //setting strategy && switch 1/0 (bool) per la bench
 {
 	t_strategy	strategy;
 	bool		bench;
+	int		total_ops;
 	int		sa_count;
 	int		sb_count;
 	int		ss_count;

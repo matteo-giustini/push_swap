@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void    print_str_err(char *str)
+void   print_str_dis(char *str)
 {
 	int i;
 	
@@ -24,7 +24,7 @@ void    print_str_err(char *str)
 	}
 }
 
-void    print_nbr_err(int n)
+void    print_nbr_dis(int n)
 {
 	long num;
 	char u;
@@ -37,7 +37,7 @@ void    print_nbr_err(int n)
 	}
 	if (num > 9)
 	{
-		print_nbr_err(num / 10);
+		print_nbr_dis(num / 10);
 	}
 	u = (num % 10) + '0';
 	write (2, &u, 1);
@@ -49,63 +49,63 @@ void    print_disorder_percent(t_stack_node *stack_a)
 	int	int_part;
 	int	dec_part;
 //ex: 0.1342 -> *100 = 13.42 -> int= 13 -> 13.42 - int= 0.42 -> 0.42 * 100= 42
-	disorder = compute_disorder(stack_a) * 100.0;
+	dis = compute_disorder(stack_a) * 100.0;
 	int_part = (int)disorder;
-	dec_part = (int)((disorder - int_part) * 100.0);
+	dec_part = (int)((disorder - int_part) * 100.0 + 0.5);
 	if (dec_part < 0)
 		dec_part = -dec_part;
-	print_str_err("Initial Disorder: ");
-	print_nbr_err(int_part);
-	print_str_err(".");
+print_str_dis("Initial Disorder: ");
+	print_nbr_dis(int_part);
+print_str_dis(".");
 //check not to lose 0 before digit
 	if (dec_part < 10)
-		print_str_err("0");
-	print_nbr_err(dec_part);
-	print_str_err("%n");
+	print_str_dis("0");
+	print_nbr_dis(dec_part);
+print_str_dis("%\n");
 }
 
 void	print_benchmark(t_stack_node *initial_stack, t_config *config)
 {
 	if (!config || config->bench == false)//if config= OFF, no use
 		return;
-	print_str_err("\n========== PUSH_SWAP BENCHMARK ==========\n");
+print_str_dis("\n========== PUSH_SWAP BENCHMARK ==========\n");
 	print_disorder_percent(initial_stack);
-	print_str_err("Total Operations: ");
-	print_nbr_err(config->total_ops);
-	print_str_err("\n-----------------------------------------\n");
-	print_str_err("Detailed Operations Breakdown:\n");
+print_str_dis("Total Operations: ");
+	print_nbr_dis(config->total_ops);
+print_str_dis("\n-----------------------------------------\n");
+print_str_dis("Detailed Operations Breakdown:\n");
 
 	// SWAPS
-	print_str_err("• sa: ");
-	print_nbr_err(config->sa_count);
-	print_str_err("   • sb: ");
-	print_nbr_err(config->sb_count);
-	print_str_err("   • ss: ");
-	print_nbr_err(config->ss_count);
+print_str_dis("• sa: ");
+	print_nbr_dis(config->sa_count);
+print_str_dis("   • sb: ");
+	print_nbr_dis(config->sb_count);
+print_str_dis("   • ss: ");
+	print_nbr_dis(config->ss_count);
 
 	// PUSHES
-	print_str_err("\n• pa: ");
-	print_nbr_err(config->pa_count);
-	print_str_err("   • pb: ");
-	print_nbr_err(config->pb_count);
+print_str_dis("\n• pa: ");
+	print_nbr_dis(config->pa_count);
+print_str_dis("   • pb: ");
+	print_nbr_dis(config->pb_count);
 
 	// ROTATES
-	print_str_err("\n• ra: ");
-	print_nbr_err(config->ra_count);
-	print_str_err("   • rb: ");
-	print_nbr_err(config->rb_count);
-	print_str_err("   • rr: ");
-	print_nbr_err(config->rr_count);
+print_str_dis("\n• ra: ");
+	print_nbr_dis(config->ra_count);
+print_str_dis("   • rb: ");
+	print_nbr_dis(config->rb_count);
+print_str_dis("   • rr: ");
+	print_nbr_dis(config->rr_count);
 
 	// REVERSE ROTATES
-	print_str_err("\n• rra: ");
-	print_nbr_err(config->rra_count);
-	print_str_err("  • rrb: ");
-	print_nbr_err(config->rrb_count);
-	print_str_err("  • rrr: ");
-	print_nbr_err(config->rrr_count);
+print_str_dis("\n• rra: ");
+	print_nbr_dis(config->rra_count);
+print_str_dis("  • rrb: ");
+	print_nbr_dis(config->rrb_count);
+print_str_dis("  • rrr: ");
+	print_nbr_dis(config->rrr_count);
 
-	print_str_err("\n=========================================\n\n");
+print_str_dis("\n=========================================\n\n");
 
 /*	_-_-_This is how it should look (in my head)_-_-_
 pb

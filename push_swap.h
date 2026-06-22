@@ -71,4 +71,7 @@ void	print_benchmark(t_stack_node *initial_stack, t_config *config);
 void    print_disorder_percent(t_stack_node *stack_a);
 void    print_nbr_err(int n);
 void    print_str_err(char *str);
+void    print_bench_swaps(t_config *config);
+void    print_bench_pushes(t_config *config);
+void    print_bench_rotates(t_config *config);
 #endif

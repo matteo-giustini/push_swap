@@ -69,44 +69,27 @@ void	print_benchmark(t_stack_node *initial_stack, t_config *config)
 	if (!config || config->bench == false)//if config= OFF, no use
 		return;
 print_str_dis("\n========== PUSH_SWAP BENCHMARK ==========\n");
+print_str_err("Strategy Used: ");
+	if (config->strategy == STRAT_ADAPTIVE)
+		print_str_err("STRAT_ADAPTIVE\n");
+	else if (config->strategy == STRAT_SIMPLE)
+		print_str_err("STRAT_SIMPLE\n");
+	else if (config->strategy == STRAT_MEDIUM)
+		print_str_err("STRAT_MEDIUM\n");
+	else if (config->strategy == STRAT_COMPLEX)
+		print_str_err("STRAT_COMPLEX\n");
 	print_disorder_percent(initial_stack);
 print_str_dis("Total Operations: ");
 	print_nbr_dis(config->total_ops);
+
 print_str_dis("\n-----------------------------------------\n");
 print_str_dis("Detailed Operations Breakdown:\n");
-
-	// SWAPS
-print_str_dis("• sa: ");
-	print_nbr_dis(config->sa_count);
-print_str_dis("   • sb: ");
-	print_nbr_dis(config->sb_count);
-print_str_dis("   • ss: ");
-	print_nbr_dis(config->ss_count);
-
-	// PUSHES
-print_str_dis("\n• pa: ");
-	print_nbr_dis(config->pa_count);
-print_str_dis("   • pb: ");
-	print_nbr_dis(config->pb_count);
-
-	// ROTATES
-print_str_dis("\n• ra: ");
-	print_nbr_dis(config->ra_count);
-print_str_dis("   • rb: ");
-	print_nbr_dis(config->rb_count);
-print_str_dis("   • rr: ");
-	print_nbr_dis(config->rr_count);
-
-	// REVERSE ROTATES
-print_str_dis("\n• rra: ");
-	print_nbr_dis(config->rra_count);
-print_str_dis("  • rrb: ");
-	print_nbr_dis(config->rrb_count);
-print_str_dis("  • rrr: ");
-	print_nbr_dis(config->rrr_count);
-
-print_str_dis("\n=========================================\n\n");
-
+print_bench_swaps(config);
+	print_str_err("\n");
+	print_bench_pushes(config);
+	print_str_err("\n");
+	print_bench_rotates(config);
+	print_str_dis("\n=========================================\n\n");
 /*	_-_-_This is how it should look (in my head)_-_-_
 pb
 pb
@@ -116,8 +99,9 @@ pa
 pa
 ra
 ========== PUSH_SWAP BENCHMARK ==========
-Initial Disorder: 74.25%
-Total Operations: 7
+Strategy Used: [Strat Used]
+Initial Disorder: [nbr]%
+Total Operations: [nbr]
 -----------------------------------------
 Detailed Operations Breakdown:
 • sa: 1   • sb: 0   • ss: 0
@@ -126,5 +110,4 @@ Detailed Operations Breakdown:
 • rra: 0  • rrb: 0  • rrr: 0
 =========================================
 */
-
 }

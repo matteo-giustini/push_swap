@@ -6,7 +6,7 @@
 /*   By: gleccia <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 12:40:56 by gleccia           #+#    #+#             */
-/*   Updated: 2026/06/19 13:36:38 by gleccia          ###   ########.fr       */
+/*   Updated: 2026/06/22 15:14:02 by gleccia          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ double compute_disorder(t_stack_node *stack_a)
 	double	total_pairs;
 	double	disorder;
 
-	if (!stack_s || !stack_a->next) //base check
+	if (!stack_a || !stack_a->next) //base check
 		return (0.0);
 	mistakes = 0;
 	total_pairs = 0;

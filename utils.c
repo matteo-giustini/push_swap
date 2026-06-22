@@ -56,27 +56,27 @@ static long	ft_atol(const char *str)
 //writes the OPeration and increments the log-counters
 void	write_op(char *op, t_config *config)
 {
-	write(1, op, strlen(op));//writes the funciton on screen and \n
+	write(1, op, ft_strlen(op));//writes the funciton on screen and \n
 	write(1, "\n", 1);
 
 	if (config && config->bench)//if switch=ON and exists
 	{				//compares and OP++ the one it's used
 		config->total_ops++;	//stacking count is better than final sum
-		if (ft_strncmp(op, "sa", 4) == 0) //4 = "r r r \0" max to check
+		if (ft_strncmp(op, "sa", 3) == 0) //4 = "r r r \0" max to check
 			config->sa_count++;
-		else if (ft_strncmp(op, "sb", 4) == 0)
+		else if (ft_strncmp(op, "sb", 3) == 0)
 			config->sb_count++;
-		else if (ft_strncmp(op, "ss", 4) == 0)
+		else if (ft_strncmp(op, "ss", 3) == 0)
 			config->ss_count++;
-		else if (ft_strncmp(op, "pa", 4) == 0)
+		else if (ft_strncmp(op, "pa", 3) == 0)
 			config->pa_count++;
-		else if (ft_strncmp(op, "pb", 4) == 0)
+		else if (ft_strncmp(op, "pb", 3) == 0)
 			config->pb_count++;
-		else if (ft_strncmp(op, "ra", 4) == 0)
+		else if (ft_strncmp(op, "ra", 3) == 0)
 			config->ra_count++;
-		else if (ft_strncmp(op, "rb", 4) == 0)
+		else if (ft_strncmp(op, "rb", 3) == 0)
 			config->rb_count++;
-		else if (ft_strncmp(op, "rr", 4) == 0)
+		else if (ft_strncmp(op, "rr", 3) == 0)
 			config->rr_count++;
 		else if (ft_strncmp(op, "rra", 4) == 0)
                         config->rra_count++;

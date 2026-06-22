@@ -2,6 +2,7 @@
 
 void main(int argc, char **argv)
 {
+    t_config    config;
     t_stack_node    *a;
     t_stack_node    *b;
 

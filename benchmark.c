@@ -66,25 +66,19 @@ print_str_dis("%\n");
 
 void	print_benchmark(t_stack_node *initial_stack, t_config *config)
 {
-	if (!config || config->bench == false)//if config= OFF, no use
-		return;
-print_str_dis("\n========== PUSH_SWAP BENCHMARK ==========\n");
-print_str_err("Strategy Used: ");
-	if (config->strategy == STRAT_ADAPTIVE)
-		print_str_err("STRAT_ADAPTIVE\n");
-	else if (config->strategy == STRAT_SIMPLE)
-		print_str_err("STRAT_SIMPLE\n");
-	else if (config->strategy == STRAT_MEDIUM)
-		print_str_err("STRAT_MEDIUM\n");
-	else if (config->strategy == STRAT_COMPLEX)
-		print_str_err("STRAT_COMPLEX\n");
+	if (!config || config->bench == false)
+		return ;
+	print_str_dis("\n========== PUSH_SWAP BENCHMARK ==========\n");
+	
+	// Chiamata alla nuova figlia per la strategia e complessità
+	print_bench_strategy(config);
+	
 	print_disorder_percent(initial_stack);
-print_str_dis("Total Operations: ");
+	print_str_dis("Total Operations: ");
 	print_nbr_dis(config->total_ops);
-
-print_str_dis("\n-----------------------------------------\n");
-print_str_dis("Detailed Operations Breakdown:\n");
-print_bench_swaps(config);
+	print_str_dis("\n-----------------------------------------\n");
+	print_str_dis("Detailed Operations Breakdown:\n");
+	print_bench_swaps(config);
 	print_str_err("\n");
 	print_bench_pushes(config);
 	print_str_err("\n");
@@ -99,7 +93,7 @@ pa
 pa
 ra
 ========== PUSH_SWAP BENCHMARK ==========
-Strategy Used: [Strat Used]
+Strategy Used: STRAT_ADAPTIVE (O(n log n))
 Initial Disorder: [nbr]%
 Total Operations: [nbr]
 -----------------------------------------

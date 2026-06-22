@@ -12,6 +12,27 @@
 
 #include "push_swap.h"
 
+void	print_bench_strategy(t_config *config)
+{
+	print_str_err("Strategy Used: ");
+	if (config->strategy == STRAT_ADAPTIVE)
+	{
+		print_str_err("STRAT_ADAPTIVE ");
+		if (config->complexity == COMP_N2)
+			print_str_err("(O(n^2))\n");
+		else if (config->complexity == COMP_N_SQRT)
+			print_str_err("(O(n√n))\n");
+		else if (config->complexity == COMP_N_LOG)
+			print_str_err("(O(n log n))\n");
+	}
+	else if (config->strategy == STRAT_SIMPLE)
+		print_str_err("STRAT_SIMPLE\n");
+	else if (config->strategy == STRAT_MEDIUM)
+		print_str_err("STRAT_MEDIUM\n");
+	else if (config->strategy == STRAT_COMPLEX)
+		print_str_err("STRAT_COMPLEX\n");
+}
+
 void	print_bench_swaps(t_config *config)
 {
 	print_str_err("• sa: ");

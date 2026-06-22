@@ -25,8 +25,16 @@ typedef enum e_strategy //assegnazione di un valore 0, 1, 2, 3
 	STRAT_COMPLEX
 }	t_strategy;
 
+typedef enum e_complexity
+{
+	COMP_N2,    // O(n^2)
+	COMP_N_SQRT,// O(n√n)
+	COMP_N_LOG  // O(n log n)
+}	t_complexity;
+
 typedef struct s_config //setting strategy && switch 1/0 (bool) per la bench
 {
+    t_complexity complexity;
 	t_strategy	strategy;
 	bool		bench;
 	int		total_ops;
@@ -74,4 +82,5 @@ void    print_str_err(char *str);
 void    print_bench_swaps(t_config *config);
 void    print_bench_pushes(t_config *config);
 void    print_bench_rotates(t_config *config);
+void	print_bench_strategy(t_config *config);
 #endif

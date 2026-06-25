@@ -32,7 +32,7 @@ typedef enum e_complexity
 	COMP_N_LOG  // O(n log n)
 }	t_complexity;
 
-typedef struct s_config //setting strategy && switch 1/0 (bool) per la bench
+typedef struct s_config // setting strategy && switch 1/0 (bool) per la bench
 {
     t_complexity complexity;
 	t_strategy	strategy;
@@ -71,7 +71,7 @@ void error(void);
 static long	ft_atol(const char *str);
 void	free_matrix(char **argv);
 void	stack_init(t_stack_node **a, char **argv, bool flag_argc_2);
-int	ft_strncmp(const char *s1, const char *s2, sieze_t n);
+int	ft_strncmp(const char *s1, const char *s2, size_t n);
 void	parse_flags(int argc, char **argv, t_config *config);
 double	compute_disorder(t_stack_node *stack_a);
 void	write_op(char *op, t_config *config);

@@ -45,11 +45,11 @@ void    print_nbr_dis(int n)
 
 void    print_disorder_percent(t_stack_node *stack_a)
 {
-	double	dis;
+	double	disorder;
 	int	int_part;
 	int	dec_part;
 //ex: 0.1342 -> *100 = 13.42 -> int= 13 -> 13.42 - int= 0.42 -> 0.42 * 100= 42
-	dis = compute_disorder(stack_a) * 100.0;
+	disorder = compute_disorder(stack_a) * 100.0;
 	int_part = (int)disorder;
 	dec_part = (int)((disorder - int_part) * 100.0 + 0.5);
 	if (dec_part < 0)

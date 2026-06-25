@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
+/*   By: gleccia <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 11:19:55 by mgiustin          #+#    #+#             */
-/*   Updated: 2026/06/20 04:36:45 by gleccia          ###   ########.fr       */
+/*   Updated: 2026/06/25 12:29:09 by gleccia          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,4 +83,8 @@ void    print_bench_swaps(t_config *config);
 void    print_bench_pushes(t_config *config);
 void    print_bench_rotates(t_config *config);
 void	print_bench_strategy(t_config *config);
+static void	count_digit(int *arr, int n, int exp, int *output);
+void	lsd_radix_sort(int *arr, int n);
+static void select_sort(int *arr, double n);
+
 #endif

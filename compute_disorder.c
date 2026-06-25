@@ -6,7 +6,7 @@
 /*   By: gleccia <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/19 12:40:56 by gleccia           #+#    #+#             */
-/*   Updated: 2026/06/22 15:14:02 by gleccia          ###   ########.fr       */
+/*   Updated: 2026/06/25 12:25:35 by gleccia          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,5 +38,5 @@ double compute_disorder(t_stack_node *stack_a)
 		current = current->next;
 	}
 	disorder = mistakes / total_pairs;
-	return (disorder); //entropy value 0 >= x <= 1
+	return (disorder); //entropy value 0 <= x <= 1
 }

@@ -17,9 +17,31 @@ int	find_position(t_stack_node *stack, int value)
 	return (-1);
 }
 
-// this function rotate to a number to the top understanding wich rotation is better
+/* Rotate the stack using the shortest path. */
 
-void	rotate_to_top(t_stack_node **stack, int value, char stack_name)
+static void	rotate_up(t_stack_node **stack, int moves, char stack_name, t_config *config)
+{
+	while (moves-- > 0)
+	{
+		if (stack_name == 'a')
+			ra(stack, config);
+		else
+			rb(stack, config);
+	}
+}
+
+static void	rotate_down(t_stack_node **stack, int moves, char stack_name, t_config *config)
+{
+	while (moves-- > 0)
+	{
+		if (stack_name == 'a')
+			rra(stack, config);
+		else
+			rrb(stack, config);
+	}
+}
+
+void	rotate_to_top(t_stack_node **stack, int value, char stack_name, t_config *config)
 {
 	int	position;
 	int	size;
@@ -29,36 +51,15 @@ void	rotate_to_top(t_stack_node **stack, int value, char stack_name)
 		return ;
 	size = stack_size(*stack);
 	if (position <= size / 2)
-		rotate_up(stack, position, stack_name);
+		rotate_up(stack, position, stack_name, config);
 	else
-		rotate_down(stack, size - position, stack_name);
+		rotate_down(stack, size - position, stack_name, config);
 }
 
-static void	rotate_up(t_stack_node **stack, int moves, char stack_name)
-{
-	while (moves-- > 0)
-	{
-		if (stack_name == 'a')
-			ra(stack);
-		else
-			rb(stack);
-	}
-}
 
-static void	rotate_down(t_stack_node **stack, int moves, char stack_name)
-{
-	while (moves-- > 0)
-	{
-		if (stack_name == 'a')
-			rra(stack);
-		else
-			rrb(stack);
-	}
-}
+//this function sort 3 numbers using the shortest path
 
-//this function sort 3 numbers using the best possible solution
-
-void	sort_three(t_stack_node **a)
+void	sort_three(t_stack_node **a, t_config *config)
 {
 	int	first;
 	int	second;
@@ -70,19 +71,36 @@ void	sort_three(t_stack_node **a)
 	second = (*a)->next->nb;
 	third = (*a)->next->next->nb;
 	if (first > second && second < third && first < third)
-		sa(a);
+		sa(a, config);
 	else if (first > second && second > third)
 	{
-		sa(a);
-		rra(a);
+		sa(a, config);
+		rra(a, config);
 	}
 	else if (first > second && second < third && first > third)
-		ra(a);
+		ra(a, config);
 	else if (first < second && second > third && first < third)
 	{
-		sa(a);
-		ra(a);
+		sa(a, config);
+		ra(a, config);
 	}
 	else if (first < second && second > third && first > third)
-		rra(a);
+		rra(a, config);
+}
+
+void	sort_two(t_stack_node **a, t_config *config)
+{
+	if ((*a)->nb > (*a)->next->nb)
+		sa(a, config);
+}
+
+void sort_small(t_stack_node **a, t_config *config)
+{
+    int size;
+
+    size = stack_size(*a);
+    if (size == 2)
+        sort_two(a, config);
+    else if (size == 3)
+        sort_three(a, config);
 }

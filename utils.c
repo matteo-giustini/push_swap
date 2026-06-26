@@ -1,12 +1,12 @@
 #include "push_swap.h"
 #include <unistd.h>
 
-int strlen(char *s)
+int ft_strlen(char *s)
 {
     int i;
 
     if (!s)
-        return NULL;
+        return 0;
     i = 0;
     while (s[i])
         i++;

@@ -16,6 +16,8 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <limits.h>
+#include <unistd.h>
+
 
 typedef enum e_strategy //assegnazione di un valore 0, 1, 2, 3 
 {
@@ -64,7 +66,7 @@ typedef struct s_stack_node
     struct s_stack_node *prev;
 }                   t_stack_node;
 
-int strlen(char *s);
+int ft_strlen(char *s);
 char **split (char *s, char c);
 void	*free_mtrx(char **mtrx, int j);
 void error(void);
@@ -77,8 +79,8 @@ double	compute_disorder(t_stack_node *stack_a);
 void	write_op(char *op, t_config *config);
 void	print_benchmark(t_stack_node *initial_stack, t_config *config);
 void    print_disorder_percent(t_stack_node *stack_a);
-void    print_nbr_err(int n);
-void    print_str_err(char *str);
+void    print_nbr(int n);
+void    print_str(char *str);
 void    print_bench_swaps(t_config *config);
 void    print_bench_pushes(t_config *config);
 void    print_bench_rotates(t_config *config);

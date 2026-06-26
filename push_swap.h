@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gleccia <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/18 11:19:55 by mgiustin          #+#    #+#             */
-/*   Updated: 2026/06/25 12:29:09 by gleccia          ###   ########.fr       */
+/*   Updated: 2026/06/26 18:17:56 by mgiustin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,5 +88,8 @@ void	print_bench_strategy(t_config *config);
 static void	count_digit(int *arr, int n, int exp, int *output);
 void	lsd_radix_sort(int *arr, int n);
 static void select_sort(int *arr, double n);
+int stack_size(t_stack_node *stack);
+bool is_sorted(t_stack_node *stack);
+t_stack_node *find_min(t_stack_node *stack);
 
 #endif

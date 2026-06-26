@@ -34,3 +34,64 @@ void	append_node(t_stack_node **stack, int nbr)
 		node->prev = last_node;
 	}
 }
+
+bool	is_sorted(t_stack_node *stack)
+{
+	if (!stack)
+		return (true);
+	while (stack->next)
+	{
+		if (stack->nb > stack->next->nb)
+			return (false);
+		stack = stack->next;
+	}
+	return (true);
+}
+
+t_stack_node *find_min(t_stack_node *stack)
+{
+	t_stack_node *min;
+
+	if (!stack)
+    	return (NULL);
+	min = stack;
+	while (stack)
+	{
+		if (min->nb > stack->nb)
+			min = stack;
+		stack = stack->next;
+	}
+	return (min);
+}
+
+t_stack_node *find_max(t_stack_node *stack)
+{
+	t_stack_node *max;
+
+	if (!stack)
+    	return (NULL);
+	max = stack;
+	while (stack)
+	{
+		if (max->nb < stack->nb)
+			max = stack;
+		stack = stack->next;
+	}
+	return (max);
+}
+
+
+int stack_size(t_stack_node *stack)
+{
+	int count;
+
+	if(!stack)
+		return 0;
+	count = 0;
+	while (stack)
+	{
+		count++;
+		stack = stack->next;
+	}
+	return(count);
+}

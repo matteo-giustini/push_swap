@@ -4,7 +4,6 @@
 void error(void)
 {
     write(2, "Error\n", 6);
-    return (1);
 }
 
 void	*free_mtrx(char **mtrx, int j)
@@ -22,12 +21,12 @@ void	free_matrix(char **argv)
 {
 	int	i;
 
-	i = -1;
+	i = 0;
 	if (NULL == argv || NULL == *argv)
 		return ;
 	while (argv[i])
 		free(argv[i++]);
-	free(argv - 1);
+	free(argv);
 }
 
 void	error_free(t_stack_node **a, char **argv, bool flag_argc_2)

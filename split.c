@@ -11,7 +11,7 @@ int count_words(char *s, char c)
     {
         while (s[i] && s[i] == c)
             i++;
-        if (s[i]);
+        if (s[i])
             words++;
         while (s[i] && s[i] != c)
             i++;
@@ -78,9 +78,9 @@ char **split (char *s, char c)
         return NULL;
     dim = count_words(s, c);
     mtrx = malloc(sizeof(char *) * (dim + 1));
-    if (mtrx)
+    if (!mtrx)
         return NULL;
-    if (fill_words(mtrx, s, c))
+    if (!fill_words(mtrx, s, c))
         return NULL;
     return (mtrx);
 }

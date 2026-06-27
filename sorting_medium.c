@@ -122,17 +122,3 @@ void	chunk_sort(t_stack_node **a, t_config *config)
 	push_chunks(a, &b, chunk_size, config);
 	restore_stack(a, &b, config);
 }
-
-
-void	chunk_sort(t_stack_node **a, t_config *config)
-{
-	t_stack_node	*b;
-	int				chunk_size;
-
-	if (!a || !*a || is_sorted(*a))
-		return ;
-	b = NULL;
-	chunk_size = ft_sqrt(stack_size(*a));
-	push_chunks(a, &b, chunk_size, config);
-	restore_stack(a, &b, config);
-}

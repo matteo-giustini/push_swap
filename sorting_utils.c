@@ -1,5 +1,7 @@
 #include "push_swap.h"
 
+//find the node index of a given value
+
 int	find_position(t_stack_node *stack, int value)
 {
 	t_stack_node	*current;
@@ -17,7 +19,7 @@ int	find_position(t_stack_node *stack, int value)
 	return (-1);
 }
 
-/* Rotate the stack using the shortest path. */
+/* Rotate the stack using the shortest path.*/
 
 static void	rotate_up(t_stack_node **stack, int moves, char stack_name, t_config *config)
 {
@@ -88,11 +90,15 @@ void	sort_three(t_stack_node **a, t_config *config)
 		rra(a, config);
 }
 
+//this function sort 2 numbers using the shortest path
+
 void	sort_two(t_stack_node **a, t_config *config)
 {
 	if ((*a)->nb > (*a)->next->nb)
 		sa(a, config);
 }
+
+//combine sort_two and sort_three to sort small stack using the shortest path. 
 
 void sort_small(t_stack_node **a, t_config *config)
 {
@@ -104,6 +110,12 @@ void sort_small(t_stack_node **a, t_config *config)
     else if (size == 3)
         sort_three(a, config);
 }
+
+/*
+** Calculates the final sorted index of a given value
+** by counting how many elements in the stack are smaller.
+** Returns -1 if the stack is empty.
+*/
 
 static int	get_final_index(t_stack_node *stack, int value)
 {

@@ -104,3 +104,53 @@ void sort_small(t_stack_node **a, t_config *config)
     else if (size == 3)
         sort_three(a, config);
 }
+
+static int	get_final_index(t_stack_node *stack, int value)
+{
+    t_stack_node *cmp;
+    int final_index;
+
+    if (!stack)
+        return -1;
+    cmp = stack;
+    final_index = 0;
+    while (cmp)
+    {
+        if(value > cmp->nb)
+            final_index++;
+        cmp = cmp->next; 
+    }
+    return(final_index);
+}
+
+void	assign_final_index(t_stack_node *stack)
+{
+	t_stack_node	*current;
+
+    if (!stack)
+	    return ;
+	current = stack;
+	while (current)
+	{
+		current->final_index = get_final_index(stack, current->nb);
+		current = current->next;
+	}
+}
+
+t_stack_node	*find_max_index(t_stack_node *stack)
+{
+    t_stack_node *curr;
+    int max_index;
+
+    if (!stack)
+        return NULL;
+    curr = stack;
+    max_index = stack_size(stack) - 1;
+    while (curr)
+    {
+        if (curr->final_index == max_index)
+            return (curr);
+        curr = curr->next;
+    }
+    return NULL;
+}

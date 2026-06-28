@@ -6,7 +6,7 @@
 /*   By: gleccia <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 13:28:28 by gleccia           #+#    #+#             */
-/*   Updated: 2026/06/20 14:43:05 by gleccia          ###   ########.fr       */
+/*   Updated: 2026/06/28 12:01:20 by gleccia          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void	print_benchmark(t_stack_node *initial_stack, t_config *config)
 		return ;
 	print_str("\n========== PUSH_SWAP BENCHMARK ==========\n");
 	
-	// Chiamata alla nuova figlia per la strategia e complessità
+	// Call to new function to print the strategy used
 	print_bench_strategy(config);
 	
 	print_disorder_percent(initial_stack);

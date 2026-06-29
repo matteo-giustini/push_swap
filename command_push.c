@@ -9,10 +9,10 @@ static void	push(t_stack_node **src, t_stack_node **dst)
 	node = *src;
 	*src = node->next;
 	if (*src)
-		*src->prev = NULL;
+		(*src)->prev = NULL;
 	node->next = *dst;
 	if (*dst)
-		*dst->prev = node;
+		(*dst)->prev = node;
 	node->prev = NULL;
 
 	*dst = node;

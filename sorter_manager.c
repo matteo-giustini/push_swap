@@ -14,10 +14,37 @@
 
 static void select_sort(int *arr, double n)
 {
-    if (n < 0.2)
-        selection_sort(arr, n);
-    else if (0.2 <= n && n < 0.5)
-        chunk_sort(arr, n);
-    else if (n >=  0.5)
-        lsd_radix_sort(arr, n);
+    if (disorder < 0.2)
+        selection_sort(a, config);
+    else if (disorder < 0.5)
+    {
+        assign_final_index(*a);
+        chunk_sort(a, config);
+    }
+    else
+    {
+        assign_final_index(*a);
+        radix_sort(a, config);
+    }
 }
+
+
+//ACCENNO DI QUELLO CHE VOGLIO FARE DOPO
+
+
+if (config->strategy == SIMPLE)
+	selection_sort(a, config);
+else if (config->strategy == MEDIUM)
+{
+	assign_final_index(*a);
+	chunk_sort(a, config);
+}
+else if (config->strategy == COMPLEX)
+{
+	assign_final_index(*a);
+	radix_sort(a, config);
+}
+else
+	adaptive_sort(a, config);
+
+

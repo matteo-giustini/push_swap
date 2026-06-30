@@ -35,7 +35,6 @@ void set_above_median(t_stack_node *stack, t_stack_node *curr)
 		curr->above_median = false;
 }
 
-// line 51 too long!!!!!
 void	set_push_price(t_stack_node *a, t_stack_node *b, t_stack_node *curr)
 {
 	int	price_b;
@@ -59,4 +58,44 @@ void	set_push_price(t_stack_node *a, t_stack_node *b, t_stack_node *curr)
 	}
 	else
 		curr->push_price = price_b + price_a;
+}
+
+void	set_cheapest(t_stack_node *stack)
+{
+	t_stack_node	*curr;
+	t_stack_node	*cheapest_node;
+	int				cheapest_value;
+
+	if (!stack)
+		return ;
+	curr = stack;
+	cheapest_node = curr;
+	cheapest_value = curr->push_price;
+	while (curr)
+	{
+		curr->cheapest = false;
+		if (curr->push_price < cheapest_value)
+		{
+			cheapest_value = curr->push_price;
+			cheapest_node = curr;
+		}
+		curr = curr->next;
+	}
+	cheapest_node->cheapest = true;
+}
+
+t_stack_node	*get_cheapest(t_stack_node *stack)
+{
+	t_stack_node	*curr;
+
+	if (!stack)
+		return (NULL);
+	curr = stack;
+	while (curr)
+	{
+		if (curr->cheapest)
+			return (curr);
+		curr = curr->next;
+	}
+	return (NULL);
 }

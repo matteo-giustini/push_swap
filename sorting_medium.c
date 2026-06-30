@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-// optimization of movement number 
+// optimization of chunk size for a better movements number 
 int ft_chunk_size(int size)
 {
 	int chunk_size;
@@ -55,6 +55,11 @@ void	chunk_sort(t_stack_node **a, t_config *config)
 
 	if (!a || !*a || is_sorted(*a))
 		return ;
+	if(stack_size(*a) <= 3)
+	{
+		sort_small(*a);
+		return ;
+	}
 	b = NULL;
 	chunk_size = ft_chunk_size(stack_size(*a));
 	push_chunks(a, &b, chunk_size, config);

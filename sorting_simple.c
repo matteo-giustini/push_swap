@@ -7,6 +7,11 @@ void	selection_sort(t_stack_node **a, t_config *config)
 
 	if (!a || !*a || is_sorted(*a))
 		return ;
+	if(stack_size(*a) <= 3)
+	{
+		sort_small(*a);
+		return ;
+	}
 	b = NULL;
 	while ((*a)->next)
 	{

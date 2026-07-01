@@ -24,14 +24,15 @@ typedef enum e_strategy //assegnazione di un valore 0, 1, 2, 3
 	STRAT_ADAPTIVE,
 	STRAT_SIMPLE,
 	STRAT_MEDIUM,
-	STRAT_COMPLEX
+	STRAT_COMPLEX,
 }	t_strategy;
 
 typedef enum e_complexity
 {
-	COMP_N2,    // O(n^2)
-	COMP_N_SQRT,// O(n√n)
-	COMP_N_LOG  // O(n log n)
+	SORT_UNDEFINED,
+	SORT_SELECTION,
+	SORT_CHUNK,
+	SORT_TURK,
 }	t_complexity;
 
 typedef struct s_config // setting strategy && switch 1/0 (bool) per la bench

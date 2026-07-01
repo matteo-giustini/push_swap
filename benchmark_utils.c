@@ -18,12 +18,12 @@ void	print_bench_strategy(t_config *config)
 	if (config->strategy == STRAT_ADAPTIVE)
 	{
 		print_str("STRAT_ADAPTIVE ");
-		if (config->complexity == COMP_N2)
-			print_str("(O(n^2))\n");
-		else if (config->complexity == COMP_N_SQRT)
-			print_str("(O(n√n))\n");
-		else if (config->complexity == COMP_N_LOG)
-			print_str("(O(n log n))\n");
+		if (config->complexity == SORT_SELECTION)
+			print_str("(Selection sort)\n");
+		else if (config->complexity == SORT_CHUNK)
+			print_str("Chunk sort\n");
+		else if (config->complexity == SORT_TURK)
+			print_str("Turk_sort\n");
 	}
 	else if (config->strategy == STRAT_SIMPLE)
 		print_str("STRAT_SIMPLE\n");

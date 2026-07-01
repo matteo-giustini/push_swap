@@ -4,6 +4,7 @@
 void error(void)
 {
     write(2, "Error\n", 6);
+	exit(1);
 }
 
 void	*free_mtrx(char **mtrx, int j)
@@ -17,7 +18,7 @@ void	*free_mtrx(char **mtrx, int j)
 	return (NULL);
 }
 
-void	free_matrix(char **argv)
+void	free_matrix(char **args)
 {
 	int	i;
 
@@ -29,13 +30,12 @@ void	free_matrix(char **argv)
 	free(argv);
 }
 
-void	error_free(t_stack_node **a, char **argv, bool flag_argc_2)
+void	error_free(t_stack_node **a, char **args,)
 {
 	free_stack(a);
 	if (flag_argc_2)
 		free_matrix(argv);
-	write(2, "Error\n", 6);
-	exit(1);
+	error()
 }
 
 int	error_syntax(char *str_nbr)
@@ -68,4 +68,19 @@ int	error_repetition(t_stack_node *a, int nbr)
 		a = a->next;
 	}
 	return (0);
+}
+
+
+void	free_stack(t_stack_node **a)
+{
+	t_stack_node	*curr;
+
+	if (!a)
+		return ;
+	while (*a)
+	{
+		curr = (*a)->next;
+		free(*a);
+		*a = curr;
+	}
 }

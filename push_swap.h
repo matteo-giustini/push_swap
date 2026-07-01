@@ -38,6 +38,7 @@ typedef struct s_config // setting strategy && switch 1/0 (bool) per la bench
 {
     t_complexity complexity;
 	t_strategy	strategy;
+	double			disorder;
 	bool		bench;
 	int		total_ops;
 	int		sa_count;

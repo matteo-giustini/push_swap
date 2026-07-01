@@ -49,7 +49,7 @@ void    print_disorder_percent(t_stack_node *stack_a)
 	int	int_part;
 	int	dec_part;
 //ex: 0.1342 -> *100 = 13.42 -> int= 13 -> 13.42 - int= 0.42 -> 0.42 * 100= 42
-	disorder = compute_disorder(stack_a) * 100.0;
+	disorder = config->disorder * 100.0;
 	int_part = (int)disorder;
 	dec_part = (int)((disorder - int_part) * 100.0 + 0.5);
 	if (dec_part < 0)
@@ -64,7 +64,7 @@ print_str(".");
 print_str("%\n");
 }
 
-void	print_benchmark(t_stack_node *initial_stack, t_config *config)
+void	print_benchmark(t_config *config)
 {
 	if (!config || config->bench == false)
 		return ;
@@ -73,7 +73,7 @@ void	print_benchmark(t_stack_node *initial_stack, t_config *config)
 	// Call to new function to print the strategy used
 	print_bench_strategy(config);
 	
-	print_disorder_percent(initial_stack);
+	print_disorder_percent(config);
 	print_str("Total Operations: ");
 	print_nbr(config->total_ops);
 	print_str("\n-----------------------------------------\n");

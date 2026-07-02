@@ -10,16 +10,16 @@ t_stack_node	*find_last_node(t_stack_node *head)
 }
 
 
-void	append_node(t_stack_node **stack, int nbr)
+bool	append_node(t_stack_node **stack, int nbr)
 {
 	t_stack_node	*node;
 	t_stack_node	*last_node;
 
 	if (NULL == stack)
-		return ;
+		return (false);
 	node = malloc(sizeof(t_stack_node));
 	if (NULL == node)
-		return ;
+		return (false);
 	node->next = NULL;
 	node->nb = nbr;
 	if (NULL == *stack)
@@ -33,6 +33,7 @@ void	append_node(t_stack_node **stack, int nbr)
 		last_node->next = node;
 		node->prev = last_node;
 	}
+	return (true);
 }
 
 bool	is_sorted(t_stack_node *stack)

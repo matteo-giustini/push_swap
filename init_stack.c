@@ -3,6 +3,7 @@
 void config_init(t_config *config)
 {
 	config->strategy = STRAT_ADAPTIVE;
+	
 	config->bench = false;
 	config->total_ops = 0;
 	config->sa_count = 0;

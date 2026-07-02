@@ -5,12 +5,12 @@ void	selection_sort(t_stack_node **a, t_config *config)
 	t_stack_node	*b;
 	t_stack_node	*min;
 
-	config->strategy = SORT_SELECTION;
+	config->complexity = SORT_SELECTION;
 	if (!a || !*a || is_sorted(*a))
 		return ;
 	if(stack_size(*a) <= 3)
 	{
-		sort_small(*a);
+		sort_small(a, config);
 		return ;
 	}
 	b = NULL;

@@ -58,22 +58,20 @@ void	min_on_top(t_stack_node **a, t_config *config)
 
 void	turk_sort(t_stack_node **a, t_config *config)
 {
-	t_stack_node = **b;
+	t_stack_node **b;
 	int	size;
 
-	config->strategy = SORT_TURK;
+	config->complexity = SORT_TURK;
 	if (!a || !*a || is_sorted(*a))
 		return ;
 	size = stack_size(*a);
-	if (size == 2)
-		sort_two(a, config);
-	else if (size == 3)
-		sort_three(a, config);
+	if (size <= 3)
+		sort_small(a, config);
 	else
 	{
 		b = NULL;
 		push_to_b(a, b, config);
-		sort_three(a, config);
+		sort_small(a, config);
 		while (*b)
 		{
 			update_nodes(*a, *b);

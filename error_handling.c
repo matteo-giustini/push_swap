@@ -5,11 +5,11 @@ void	free_matrix(char **args)
 	int	i;
 
 	i = 0;
-	if (NULL == argv || NULL == *argv)
+	if (NULL == args || NULL == *args)
 		return ;
-	while (argv[i])
-		free(argv[i++]);
-	free(argv);
+	while (args[i])
+		free(args[i++]);
+	free(args);
 }
 
 void	error_free(t_stack_node **a, char **args, t_config *config)

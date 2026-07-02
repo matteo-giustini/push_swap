@@ -5,12 +5,14 @@ int	main(int argc, char **argv)
 	t_stack_node	**a;
 	t_config		*config;
 
+	if (argc == 1)
+		return(0);
 	a = malloc(sizeof(t_stack_node *));
 	config = malloc(sizeof(t_config));
 	*a = NULL;
-	init_config(config);
+	config_init(config);
 	parse(argc, argv, a, config);
-	config->disorder = compute_disorder(a);
+	config->disorder = compute_disorder(*a);
 	sorter_manager(a, config);
 	if (!*a)
 		config->bench = false;

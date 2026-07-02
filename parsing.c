@@ -14,7 +14,7 @@ bool	check_empty_args(int argc, char **argv)
     return(true);
 }
 
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char *s1, char *s2)
 {
 	size_t	i;
 	char	*str;
@@ -70,12 +70,9 @@ void parse(int argc, char **argv, t_stack_node **a, t_config *config)
     char *str_args;
     char **args;
 
-    if (!check_empty_args(argc, argv));
-    {
-        free_stack(a);
-        free(a);
-        free(config);
-    }
+    args = NULL;
+    if (!check_empty_args(argc, argv))
+        error_free(a, NULL, config);
     str_args = join_argv(argc, argv);
     if (!str_args)
         error_free(a, args, config);
@@ -83,7 +80,7 @@ void parse(int argc, char **argv, t_stack_node **a, t_config *config)
     free(str_args);
     if (!args)
         error_free(a, args, config);
-    if (parse_flags(args, config));
+    if (parse_flags(args, config))
         error_free(a, args, config);
     if (!stack_init(a, args))
         error_free(a, args, config);

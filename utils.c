@@ -87,7 +87,7 @@ void	write_op(char *op, t_config *config)
 	}
 }
 
-char	*ft_strdup(const char *s)
+char	*ft_strdup(char *s)
 {
 	size_t	i;
 	char	*dup;

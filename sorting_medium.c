@@ -53,12 +53,12 @@ void	chunk_sort(t_stack_node **a, t_config *config)
 	t_stack_node	*b;
 	int				chunk_size;
 
-	config->strategy = SORT_CHUNK;
+	config->complexity = SORT_CHUNK;
 	if (!a || !*a || is_sorted(*a))
 		return ;
 	if(stack_size(*a) <= 3)
 	{
-		sort_small(*a);
+		sort_small(a, config);
 		return ;
 	}
 	b = NULL;

@@ -73,8 +73,8 @@ typedef struct s_stack_node
 
 int		ft_strlen(char *s);
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
-char	*ft_strdup(const char *s);
-char	*ft_strjoin(char const *s1, char const *s2);
+char	*ft_strdup(char *s);
+char	*ft_strjoin(char *s1, char *s2);
 char	**split(char *s, char c);
 
 void	print_str(char *str);
@@ -95,8 +95,9 @@ bool	stack_init(t_stack_node **a, char **args);
 /*                                   STACK                                    */
 /* ************************************************************************** */
 
-void			append_node(t_stack_node **stack, int nbr);
+bool			append_node(t_stack_node **stack, int nbr);
 void			free_stack(t_stack_node **a);
+long			ft_atol(const char *str);
 
 int				stack_size(t_stack_node *stack);
 bool			is_sorted(t_stack_node *stack);
@@ -141,6 +142,9 @@ void			set_push_price(t_stack_node *a,
 					t_stack_node *curr);
 void			set_cheapest(t_stack_node *stack);
 
+int				find_position(t_stack_node *stack, int value);
+t_stack_node	*find_closest_chunk_node(t_stack_node *stack,
+					int start, int end);
 t_stack_node	*find_max_index(t_stack_node *stack);
 t_stack_node	*set_target_node(t_stack_node *a,
 					t_stack_node *curr);
@@ -155,9 +159,7 @@ void	chunk_sort(t_stack_node **a, t_config *config);
 void	turk_sort(t_stack_node **a, t_config *config);
 
 void	sort_small(t_stack_node **a, t_config *config);
-void	sorter_manager(t_stack_node **a,
-			char **args,
-			t_config *config);
+void	sorter_manager(t_stack_node **a, t_config *config);
 
 /* ************************************************************************** */
 /*                                BENCHMARK                                   */

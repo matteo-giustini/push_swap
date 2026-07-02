@@ -1,6 +1,6 @@
 NAME = push_swap
 
-SRCS =	command_revrotate.c error_free.c sorting_complex.c split.c\
+SRCS =	command_revrotate.c error_handling.c sorting_complex.c split.c sorting_utils_small_indx.c\
 		benchmark.c command_rotate.c init_stack.c s_complex_utils.c sorting_medium.c  stack_utils.c\
 		benchmark_utils.c command_swap.c main.c s_medium_utils.c sorting_simple.c utils.c\
 		command_push.c compute_disorder.c parsing.c sorter_manager.c sorting_utils.c\

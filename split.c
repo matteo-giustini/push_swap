@@ -19,7 +19,7 @@ int count_words(char *s, char c)
     return (words);
 }
 
-char	*ft_substr(char const *s, unsigned int start, int len)
+char	*ft_substr(char *s, int start, int len)
 {
 	int		i;
 	char	*sub;
@@ -43,7 +43,7 @@ char	*ft_substr(char const *s, unsigned int start, int len)
 	return (sub);
 }
 
-void	*fill_words(char **mtrx, char const *s, char c)
+void	fill_words(char **mtrx, char *s, char c)
 {
 	int	i;
 	int	start;
@@ -62,11 +62,13 @@ void	*fill_words(char **mtrx, char const *s, char c)
 			i++;
 		mtrx[j] = ft_substr(s, start, i - start);
 		if (!mtrx[j])
-			return (free_matrix(mtrx));
+		{
+			free_matrix(mtrx);
+			break ;
+		}
 		j++;
 	}
 	mtrx[j] = NULL;
-	return (mtrx);
 }
 
 char **split (char *s, char c)
@@ -80,8 +82,9 @@ char **split (char *s, char c)
     mtrx = malloc(sizeof(char *) * (dim + 1));
     if (!mtrx)
         return NULL;
-    if (!fill_words(mtrx, s, c))
-        return NULL;
+    fill_words(mtrx, s, c);
+	if (!mtrx)
+		return(NULL);
     return (mtrx);
 }
 

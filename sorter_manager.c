@@ -14,9 +14,9 @@
 
 static void adaptive_sort(t_stack_node **a, t_config *config)
 {
-    if (disorder < 0.2)
+    if (config->disorder < 0.2)
         selection_sort(a, config);
-    else if (disorder < 0.5)
+    else if (config->disorder < 0.5)
     {
         assign_final_index(*a);
         chunk_sort(a, config);

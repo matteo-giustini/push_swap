@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void	check_empty_args(int argc, char **argv)
+bool	check_empty_args(int argc, char **argv)
 {
 	int	i;
 
@@ -8,9 +8,29 @@ void	check_empty_args(int argc, char **argv)
 	while (i < argc)
 	{
 		if (argv[i][0] == '\0')
-			error();
+			return (false);
 		i++;
 	}
+    return(true);
+}
+
+char	*ft_strjoin(char const *s1, char const *s2)
+{
+	size_t	i;
+	char	*str;
+
+	i = 0;
+	if (!s1 || !s2)
+		return (NULL);
+	str = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
+	if (!str)
+		return (NULL);
+	while (*s1)
+		str[i++] = *s1++;
+	while (*s2)
+		str[i++] = *s2++;
+	str[i] = '\0';
+	return (str);
 }
 
 static int	append(char **joined, char *str)
@@ -50,23 +70,18 @@ void parse(int argc, char **argv, t_stack_node **a, t_config *config)
     char *str_args;
     char **args;
 
-    check_empty_args(argc, argv);
+    if (!check_empty_args(argc, argv));
+        error_free(a, args, config);
     str_args = join_argv(argc, argv);
     if (!str_args)
-        error();
-    args = split(str_args, ' ');
-    if (!args)
-    {
-        free(str_args);
-        error();
-    }
-    config_init(config);
-    parse_flags(args, config);
-    if (!stack_init(a, args))
-    {
-        free(str_args);
         error_free(a, args, config);
-    }
+    args = split(str_args, ' ');
     free(str_args);
+    if (!args)
+        error_free(a, args, config);
+    if (parse_flags(args, config));
+        error_free(a, args, config);
+    if (!stack_init(a, args))
+        error_free(a, args, config);
     free_matrix(args);
 }

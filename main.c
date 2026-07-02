@@ -11,7 +11,7 @@ int	main(int argc, char **argv)
 	init_config(config);
 	parse(argc, argv, a, config);
 	config->disorder = compute_disorder(a);
-	sort_manager(a, config);
+	sorter_manager(a, config);
 	if (!*a)
 		config->bench = false;
 	if (config->bench)

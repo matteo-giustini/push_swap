@@ -36,7 +36,7 @@ bool flag_check(char *arg, t_config *config)
     return(true);
 }
 
-void parse_flags(char **args, t_config *config)
+bool parse_flags(char **args, t_config *config)
 {
     int i;
 
@@ -46,13 +46,11 @@ void parse_flags(char **args, t_config *config)
         if (args[i][0] == '-' && args[i][1] == '-')
         {
             if(!flag_check(args[i], config))
-            {
-                free_matrix(args);
-                error();
-            }
+                return(false);
         }
         i++;
     }
+	return(true);
 }
 
 bool	stack_init(t_stack_node **a, char **args)

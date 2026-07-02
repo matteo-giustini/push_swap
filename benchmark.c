@@ -43,7 +43,7 @@ void    print_nbr(int n)
 	write (2, &u, 1);
 }
 
-void    print_disorder_percent(t_stack_node *stack_a)
+void    print_disorder_percent(t_config *config)
 {
 	double	disorder;
 	int	int_part;

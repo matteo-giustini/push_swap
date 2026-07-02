@@ -1,23 +1,5 @@
 #include "push_swap.h"
 
-
-void error(void)
-{
-    write(2, "Error\n", 6);
-	exit(1);
-}
-
-void	*free_mtrx(char **mtrx, int j)
-{
-	while (j > 0)
-	{
-		j--;
-		free(mtrx[j]);
-	}
-	free(mtrx);
-	return (NULL);
-}
-
 void	free_matrix(char **args)
 {
 	int	i;
@@ -36,7 +18,8 @@ void	error_free(t_stack_node **a, char **args, t_config *config)
 	free(a);
 	free_matrix(args);
 	free(config);
-	error();
+    write(2, "Error\n", 6);
+	exit(1);
 }
 
 int	error_syntax(char *str_nbr)

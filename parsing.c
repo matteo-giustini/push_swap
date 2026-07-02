@@ -80,7 +80,7 @@ void parse(int argc, char **argv, t_stack_node **a, t_config *config)
     free(str_args);
     if (!args)
         error_free(a, args, config);
-    if (parse_flags(args, config))
+    if (!parse_flags(args, config))
         error_free(a, args, config);
     if (!stack_init(a, args))
         error_free(a, args, config);

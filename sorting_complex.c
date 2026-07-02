@@ -58,7 +58,7 @@ void	min_on_top(t_stack_node **a, t_config *config)
 
 void	turk_sort(t_stack_node **a, t_config *config)
 {
-	t_stack_node **b;
+	t_stack_node *b;
 	int	size;
 
 	config->complexity = SORT_TURK;
@@ -70,12 +70,12 @@ void	turk_sort(t_stack_node **a, t_config *config)
 	else
 	{
 		b = NULL;
-		push_to_b(a, b, config);
+		push_to_b(a, &b, config);
 		sort_small(a, config);
-		while (*b)
+		while (b)
 		{
-			update_nodes(*a, *b);
-			move_cheapest(a, b, config);
+			update_nodes(*a, b);
+			move_cheapest(a, &b, config);
 		}
 		min_on_top(a, config);
 	}

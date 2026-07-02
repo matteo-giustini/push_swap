@@ -5,7 +5,9 @@ int ft_chunk_size(int size)
 {
 	int chunk_size;
 
-	if (size <= 100)
+	if (size <= 4)
+		chunk_size = 4;
+	else if (size <= 100)
 		chunk_size = size / 5;
 	else if (size <= 500)
 		chunk_size = size / 11;

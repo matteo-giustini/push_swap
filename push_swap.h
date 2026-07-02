@@ -29,7 +29,6 @@ typedef enum e_strategy //assegnazione di un valore 0, 1, 2, 3
 
 typedef enum e_complexity
 {
-	SORT_UNDEFINED,
 	SORT_SELECTION,
 	SORT_CHUNK,
 	SORT_TURK,

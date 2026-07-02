@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static void select_sort(int *arr, double n)
+static void adaptive_sort(t_stack_node **a, t_config *config)
 {
     if (disorder < 0.2)
         selection_sort(a, config);
@@ -24,27 +24,29 @@ static void select_sort(int *arr, double n)
     else
     {
         assign_final_index(*a);
-        radix_sort(a, config);
+        turk_sort(a, config);
     }
 }
 
 
-//ACCENNO DI QUELLO CHE VOGLIO FARE DOPO
 
-
-if (config->strategy == SIMPLE)
-	selection_sort(a, config);
-else if (config->strategy == MEDIUM)
+void sorter_manager(t_stack_node **a, char **args, t_config *config)
 {
-	assign_final_index(*a);
-	chunk_sort(a, config);
+    if (!*a)
+        error_free(a, args);
+    if (config->strategy == STRAT_SIMPLE)
+        selection_sort(a, config);
+    else if (config->strategy == STRAT_MEDIUM)
+    {
+        assign_final_index(*a);
+        chunk_sort(a, config);
+    }
+    else if (config->strategy == STRAT_COMPLEX)
+    {
+        assign_final_index(*a);
+        turk_sort(a, config);
+    }
+    else
+        adaptive_sort(a, config);
 }
-else if (config->strategy == COMPLEX)
-{
-	assign_final_index(*a);
-	radix_sort(a, config);
-}
-else
-	adaptive_sort(a, config);
-
 

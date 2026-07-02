@@ -56,10 +56,12 @@ void	min_on_top(t_stack_node **a, t_config *config)
 	rotate_to_top(a, min->nb, 'a', config);
 }
 
-void	turk_sort(t_stack_node **a, t_stack_node **b, t_config *config)
+void	turk_sort(t_stack_node **a, t_config *config)
 {
+	t_stack_node = **b;
 	int	size;
 
+	config->strategy = SORT_TURK;
 	if (!a || !*a)
 		return ;
 	size = stack_size(*a);
@@ -69,6 +71,7 @@ void	turk_sort(t_stack_node **a, t_stack_node **b, t_config *config)
 		sort_three(a, config);
 	else
 	{
+		b = NULL;
 		push_to_b(a, b, config);
 		sort_three(a, config);
 		while (*b)

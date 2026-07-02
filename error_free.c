@@ -30,12 +30,13 @@ void	free_matrix(char **args)
 	free(argv);
 }
 
-void	error_free(t_stack_node **a, char **args,)
+void	error_free(t_stack_node **a, char **args, t_config *config)
 {
 	free_stack(a);
-	if (flag_argc_2)
-		free_matrix(argv);
-	error()
+	free(a);
+	free_matrix(args);
+	free(config);
+	error();
 }
 
 int	error_syntax(char *str_nbr)

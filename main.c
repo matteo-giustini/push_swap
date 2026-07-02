@@ -2,16 +2,21 @@
 
 int	main(int argc, char **argv)
 {
-	t_stack_node	*a;
-	t_config		config;
+	t_stack_node	**a;
+	t_config		*config;
 
-	a = NULL;
-	init_config(&config);
+	a = malloc(sizeof(t_stack_node *));
+	config = malloc(sizeof(t_config));
+	*a = NULL;
+	init_config(config);
 	parse(argc, argv, a, config);
 	config->disorder = compute_disorder(a);
-	sort_manager(&a, &b, &config);
-	if (config.bench)
-		print_benchmark(&config);
-	free_stack(&a);
-	return (0);
+	sort_manager(a, config);
+	if (!*a)
+		config->bench = false;
+	if (config->bench)
+		print_benchmark(config);
+	free_stack(a);
+	free(a);
+	free(config);
 }

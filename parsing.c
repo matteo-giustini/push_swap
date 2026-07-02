@@ -65,7 +65,7 @@ void parse(int argc, char **argv, t_stack_node **a, t_config *config)
     if (!stack_init(a, args))
     {
         free(str_args);
-        error_free(a, args);
+        error_free(a, args, config);
     }
     free(str_args);
     free_matrix(args);

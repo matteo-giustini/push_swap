@@ -32,8 +32,6 @@ static void adaptive_sort(t_stack_node **a, t_config *config)
 
 void sorter_manager(t_stack_node **a, char **args, t_config *config)
 {
-    if (!*a)
-        error_free(a, args);
     if (config->strategy == STRAT_SIMPLE)
         selection_sort(a, config);
     else if (config->strategy == STRAT_MEDIUM)

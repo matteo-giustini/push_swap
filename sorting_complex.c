@@ -62,7 +62,7 @@ void	turk_sort(t_stack_node **a, t_config *config)
 	int	size;
 
 	config->strategy = SORT_TURK;
-	if (!a || !*a)
+	if (!a || !*a || is_sorted(*a))
 		return ;
 	size = stack_size(*a);
 	if (size == 2)

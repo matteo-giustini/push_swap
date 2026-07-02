@@ -25,7 +25,7 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
 
-static long	ft_atol(const char *str)
+long	ft_atol(const char *str)
 {
 	long	num;
 	int		isneg;

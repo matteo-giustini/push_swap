@@ -71,7 +71,11 @@ void parse(int argc, char **argv, t_stack_node **a, t_config *config)
     char **args;
 
     if (!check_empty_args(argc, argv));
-        error_free(a, args, config);
+    {
+        free_stack(a);
+        free(a);
+        free(config);
+    }
     str_args = join_argv(argc, argv);
     if (!str_args)
         error_free(a, args, config);

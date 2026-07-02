@@ -41,7 +41,7 @@ static t_stack_node	*find_from_bottom(t_stack_node *stack, int start, int end)
     return NULL;
 }
 
-static t_stack_node	*find_closest_chunk_node(t_stack_node *stack,
+t_stack_node	*find_closest_chunk_node(t_stack_node *stack,
 					int start, int end)
 {
     t_stack_node *top;

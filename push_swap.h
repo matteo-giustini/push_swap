@@ -67,92 +67,129 @@ typedef struct s_stack_node
 }                   t_stack_node;
 
 
-//---------UTILS------------
+/* ************************************************************************** */
+/*                                   UTILS                                    */
+/* ************************************************************************** */
 
-int ft_strlen(char *s);
-int	ft_strncmp(const char *s1, const char *s2, size_t n);
-static long	ft_atol(const char *str);
-void	write_op(char *op, t_config *config);
+int		ft_strlen(char *s);
+int		ft_strncmp(const char *s1, const char *s2, size_t n);
 char	*ft_strdup(const char *s);
-char **split (char *s, char c);
 char	*ft_strjoin(char const *s1, char const *s2);
+char	**split(char *s, char c);
 
-//stack
+void	print_str(char *str);
+void	print_nbr(int n);
 
-t_stack_node	*find_last_node(t_stack_node *head);
-void	append_node(t_stack_node **stack, int nbr);
-bool	is_sorted(t_stack_node *stack);
-t_stack_node *find_min(t_stack_node *stack);
-t_stack_node *find_max(t_stack_node *stack);
-int stack_size(t_stack_node *stack);
+/* ************************************************************************** */
+/*                                  PARSING                                   */
+/* ************************************************************************** */
 
-//sort
+void	parse(int argc, char **argv, t_stack_node **a, t_config *config);
 
-void sort_small(t_stack_node **a, t_config *config);
-void rotate_to_top(t_stack_node **stack, int value, char stack_name, t_config *config);
-static int	get_final_index(t_stack_node *stack, int value);
-void	assign_final_index(t_stack_node *stack);
-t_stack_node	*find_max_index(t_stack_node *stack);
-static t_stack_node	*find_closest_chunk_node(t_stack_node *stack,
-					int start, int end);
-t_stack_node	*set_target_node(t_stack_node *a, t_stack_node *curr);
-void set_above_median(t_stack_node *stack, t_stack_node *curr);
-void	set_push_price(t_stack_node *a, t_stack_node *b, t_stack_node *curr);
-void	set_cheapest(t_stack_node *stack);
-t_stack_node	*get_cheapest(t_stack_node *stack);
-void parse(int argc, char **argv, t_stack_node **a, t_config *config);
+bool	flag_check(char *arg, t_config *config);
+bool	parse_flags(char **args, t_config *config);
 
-//PARSING
-
-bool flag_check(char *arg, t_config *config);
-void parse_flags(char **args, t_config *config);
 bool	stack_init(t_stack_node **a, char **args);
 
-//-------------ERROR AND FREE-------------------
+/* ************************************************************************** */
+/*                                   STACK                                    */
+/* ************************************************************************** */
 
-void error(void);
-void	free_matrix(char **args);
-void	error_free(t_stack_node **a, char **args, t_config *config);
-int	error_syntax(char *str_nbr);
-int	error_repetition(t_stack_node *a, int nbr);
-void	free_stack(t_stack_node **a);
+void			append_node(t_stack_node **stack, int nbr);
+void			free_stack(t_stack_node **a);
 
-//-------------COMMANDS----------------
+int				stack_size(t_stack_node *stack);
+bool			is_sorted(t_stack_node *stack);
+
+t_stack_node	*find_last_node(t_stack_node *head);
+t_stack_node	*find_min(t_stack_node *stack);
+t_stack_node	*find_max(t_stack_node *stack);
+
+/* ************************************************************************** */
+/*                                 COMMANDS                                   */
+/* ************************************************************************** */
+
+void	write_op(char *op, t_config *config);
 
 void	sa(t_stack_node **a, t_config *config);
 void	sb(t_stack_node **b, t_config *config);
 void	ss(t_stack_node **a, t_stack_node **b, t_config *config);
-void	ra(t_stack_node **a, t_config *config);
-void	rb(t_stack_node **b, t_config *config);
-void	rr(t_stack_node **a, t_stack_node **b, t_config *config);
-void	rra(t_stack_node **a, t_config *config);
-void	rrb(t_stack_node **b, t_config *config);
-void	rrr(t_stack_node **a, t_stack_node **b, t_config *config);
+
 void	pa(t_stack_node **a, t_stack_node **b, t_config *config);
 void	pb(t_stack_node **a, t_stack_node **b, t_config *config);
 
-//-------------SORT ALGORITMS----------
+void	ra(t_stack_node **a, t_config *config);
+void	rb(t_stack_node **b, t_config *config);
+void	rr(t_stack_node **a, t_stack_node **b, t_config *config);
+
+void	rra(t_stack_node **a, t_config *config);
+void	rrb(t_stack_node **b, t_config *config);
+void	rrr(t_stack_node **a, t_stack_node **b, t_config *config);
+
+/* ************************************************************************** */
+/*                               SORT UTILS                                   */
+/* ************************************************************************** */
+
+void			assign_final_index(t_stack_node *stack);
+void			rotate_to_top(t_stack_node **stack, int value,
+					char stack_name, t_config *config);
+
+void			set_above_median(t_stack_node *stack,
+					t_stack_node *curr);
+void			set_push_price(t_stack_node *a,
+					t_stack_node *b,
+					t_stack_node *curr);
+void			set_cheapest(t_stack_node *stack);
+
+t_stack_node	*find_max_index(t_stack_node *stack);
+t_stack_node	*set_target_node(t_stack_node *a,
+					t_stack_node *curr);
+t_stack_node	*get_cheapest(t_stack_node *stack);
+
+/* ************************************************************************** */
+/*                              SORT ALGORITHMS                               */
+/* ************************************************************************** */
 
 void	selection_sort(t_stack_node **a, t_config *config);
 void	chunk_sort(t_stack_node **a, t_config *config);
 void	turk_sort(t_stack_node **a, t_config *config);
 
-//-------------BENCHMARK-------------------
+void	sort_small(t_stack_node **a, t_config *config);
+void	sorter_manager(t_stack_node **a,
+			char **args,
+			t_config *config);
 
-void	print_bench_strategy(t_config *config);
-void	print_bench_swaps(t_config *config);
-void	print_bench_pushes(t_config *config);
-void	print_bench_rotates(t_config *config);
-void   print_str(char *str);
-void    print_nbr(int n);
+/* ************************************************************************** */
+/*                                BENCHMARK                                   */
+/* ************************************************************************** */
 
-//-----------MAIN--------------------------
+double	compute_disorder(t_stack_node *stack_a);
 
-void config_init(t_config *config);
-void parse(int argc, char **argv, t_stack_node **a, t_config *config);
-double compute_disorder(t_stack_node *stack_a);
-void sorter_manager(t_stack_node **a, char **args, t_config *config);
 void	print_benchmark(t_config *config);
+void	print_bench_strategy(t_config *config);
+void	print_bench_pushes(t_config *config);
+void	print_bench_swaps(t_config *config);
+void	print_bench_rotates(t_config *config);
+
+/* ************************************************************************** */
+/*                              CONFIGURATION                                 */
+/* ************************************************************************** */
+
+void	config_init(t_config *config);
+
+/* ************************************************************************** */
+/*                              ERROR HANDLING                                */
+/* ************************************************************************** */
+
+void	error(void);
+void	error_free(t_stack_node **a,
+			char **args,
+			t_config *config);
+
+void	free_matrix(char **args);
+
+int		error_syntax(char *str_nbr);
+int		error_repetition(t_stack_node *a, int nbr);
 
 
 #endif

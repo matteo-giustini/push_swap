@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   benchmark.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gleccia <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/20 13:28:28 by gleccia           #+#    #+#             */
-/*   Updated: 2026/06/28 12:01:20 by gleccia          ###   ########.fr       */
+/*   Updated: 2026/07/03 15:21:46 by mgiustin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,7 @@ void	print_benchmark(t_config *config)
 	print_str("\n");
 	print_bench_rotates(config);
 	print_str("\n=========================================\n\n");
+}
 /*	_-_-_This is how it should look (in my head)_-_-_
 pb
 pb
@@ -104,4 +105,4 @@ Detailed Operations Breakdown:
 • rra: 0  • rrb: 0  • rrr: 0
 =========================================
 */
-}
+

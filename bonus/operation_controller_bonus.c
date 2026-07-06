@@ -36,7 +36,7 @@ static bool	second_check_move(char *op, t_stack_node **a, t_stack_node **b)
 	return (true);
 }
 
-bool	make_op(char *op, t_stack_node **a, t_stack_node **b)
+static bool	make_op(char *op, t_stack_node **a, t_stack_node **b)
 {
 	if (first_check_move(op, a, b))
 		return (true);
@@ -44,22 +44,43 @@ bool	make_op(char *op, t_stack_node **a, t_stack_node **b)
 		return (true);
 	return (false);
 }
-// TO FIIIIIIXXXXXX   \n    stack_in_order()   KO funtcion
 
-void move_stack(t_stack_node **a)
+bool	is_sorted(t_stack_node *stack)
 {
-	t_stack_node **b;
-	char *op;
+	if (!stack)
+		return (true);
+	while (stack->next)
+	{
+		if (stack->nb > stack->next->nb)
+			return (false);
+		stack = stack->next;
+	}
+	return (true);
+}
 
-	if (!op || !a)
-		error_free(a, NULL)
+bool move_stack(t_stack_node **a)
+{
+	t_stack_node *b;
+	char         *op;
+
+	if (!a || !*a)
+		return (false);
 	b = NULL;
-	op = get_next_line(0)
+	op = get_next_line(0);
 	while (op)
 	{
-		if (!make_op(op, a, b))
+		if (!make_op(op, a, &b))
 		{
-
+			free_stack(&b);
+			free(op);
+			error_free(a, NULL);
 		}
+		free(op);
+		op = get_next_line(0);
 	}
+	if (b == NULL && is_sorted(*a))
+		return (true);
+	if (b != NULL)
+		free_stack(&b);
+	return (false);
 }

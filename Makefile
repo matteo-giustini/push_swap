@@ -1,11 +1,22 @@
 NAME = push_swap
 
+NAME_BONUS = checker
+
 SRCS =	command_revrotate.c error_handling.c sorting_complex.c split.c sorting_utils_small_indx.c\
 		benchmark.c command_rotate.c init_stack.c s_complex_utils.c sorting_medium.c  stack_utils.c\
 		benchmark_utils.c command_swap.c main.c s_medium_utils.c sorting_simple.c utils.c\
-		command_push.c compute_disorder.c parsing.c sorter_manager.c sorting_utils.c\
+		command_push.c compute_disorder.c parsing.c sorter_manager.c sorting_utils.c
+
+SRCS_BONUS = bonus/command_push_bonus.c       bonus/get_next_line_bonus_utils.c \
+			 bonus/command_revrotate_bonus.c  bonus/main_bonus.c \
+			 bonus/command_rotate_bonus.c     bonus/operation_controller_bonus.c \
+			 bonus/command_swap_bonus.c       bonus/split_bonus.c \
+			 bonus/error_handling_bonus.c     bonus/stack_init_bonus.c \
+			 bonus/get_next_line_bonus.c	  bonus/stack_utils_bonus.c
 		
 OBJS = $(SRCS:.c=.o)
+
+OBJS_BONUS = $(SRCS_BONUS:.c=.o)
 
 ARG ?= "4 67 3 87 23 -234"
 CC = cc
@@ -13,6 +24,8 @@ CFLAGS = -Wall -Wextra -Werror
 DEBUG_FLAGS = -fsanitize=address
 RM = rm -f
 COMMIT_MSG ?= Auto-commit from Makefile
+
+UNAME := $(shell uname -s)
 
 # Detect the Operating System
 UNAME := $(shell uname -s)
@@ -22,6 +35,12 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	@$(CC) $(CFLAGS) -o $(NAME) $(OBJS)
 	@echo "The project has been compiled."
+
+bonus: $(NAME_BONUS)
+
+$(NAME_BONUS): $(OBJS_BONUS)
+	@$(CC) $(CFLAGS) -o $(NAME_BONUS) $(OBJS_BONUS)
+	@echo "The bonus project (checker) has been compiled."
 
 %.o: %.c
 	@$(CC) $(CFLAGS) -c $< -o $@
@@ -99,14 +118,14 @@ git:
 	fi
 
 clean :
-	@$(RM) $(OBJS)
+	@$(RM) $(OBJS) $(OBJS_BONUS)
 	@echo "Object files have been removed."
 
 fclean : clean
-	@$(RM) $(NAME)
-	@echo "Executable has been removed."
+	@$(RM) $(NAME) $(NAME_BONUS)
+	@echo "Executables have been removed."
 
 re : fclean all
 	@echo "Rebuilding the project is complete."
 
-.PHONY: all norm test valgrind gdb git update clean fclean re
+.PHONY: all bonus norm test valgrind gdb git update clean fclean re

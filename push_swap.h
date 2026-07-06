@@ -1,24 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/18 11:19:55 by mgiustin          #+#    #+#             */
-/*   Updated: 2026/06/26 18:17:56 by mgiustin         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   push_swap.h                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/06/18 11:19:55 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:50:15 by mgiustin        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
-#define PUSH_SWAP_H
+# define PUSH_SWAP_H
 
-#include <stdlib.h>
-#include <stdbool.h>
-#include <limits.h>
-#include <unistd.h>
+# include <stdlib.h>
+# include <stdbool.h>
+# include <limits.h>
+# include <unistd.h>
 
-typedef enum e_strategy //assegnazione di un valore 0, 1, 2, 3 
+typedef enum e_strategy //assegnazione di un valore 0, 1, 2, 3
 {
 	STRAT_ADAPTIVE,
 	STRAT_SIMPLE,
@@ -35,37 +35,36 @@ typedef enum e_complexity
 
 typedef struct s_config // setting strategy && switch 1/0 (bool) per la bench
 {
-    t_complexity complexity;
-	t_strategy	strategy;
+	t_complexity	complexity;
+	t_strategy		strategy;
 	double			disorder;
-	bool		bench;
-	int		total_ops;
-	int		sa_count;
-	int		sb_count;
-	int		ss_count;
-	int		pa_count;
-	int		pb_count;
-	int		ra_count;
-	int		rb_count;
-	int		rr_count;
-	int		rra_count;
-	int		rrb_count;
-	int		rrr_count;
+	bool bench;
+	int	total_ops;
+	int	sa_count;
+	int	sb_count;
+	int	ss_count;
+	int	pa_count;
+	int	pb_count;
+	int	ra_count;
+	int	rb_count;
+	int	rr_count;
+	int	rra_count;
+	int	rrb_count;
+	int	rrr_count;
 }	t_config;
 
 typedef struct s_stack_node
 {
-    int nb;
-    int position;
-    int final_index;
-    int push_price;
-    bool    above_median;
-    bool    cheapest;
-    struct s_stack_node *target_node;
-    struct s_stack_node *next;
-    struct s_stack_node *prev;
-}                   t_stack_node;
-
+	int	nb;
+	int	position;
+	int	final_index;
+	int	push_price;
+	bool above_median;
+	bool cheapest;
+	struct s_stack_node	*target_node;
+	struct s_stack_node	*next;
+	struct s_stack_node	*prev;
+}	t_stack_node;
 
 /* ************************************************************************** */
 /*                                   UTILS                                    */
@@ -86,21 +85,21 @@ void	print_nbr(int n);
 
 void	parse(int argc, char **argv, t_stack_node **a, t_config *config);
 
-bool	flag_check(char *arg, t_config *config);
-bool	parse_flags(char **args, t_config *config);
+bool flag_check(char * arg, t_config * config);
+bool parse_flags(char * *args, t_config * config);
 
-bool	stack_init(t_stack_node **a, char **args);
+bool stack_init(t_stack_node * *a, char * *args);
 
 /* ************************************************************************** */
 /*                                   STACK                                    */
 /* ************************************************************************** */
 
-bool			append_node(t_stack_node **stack, int nbr);
-void			free_stack(t_stack_node **a);
-long			ft_atol(const char *str);
+bool append_node(t_stack_node * *stack, int nbr);
+void	free_stack(t_stack_node **a);
+long	ft_atol(const char *str);
 
-int				stack_size(t_stack_node *stack);
-bool			is_sorted(t_stack_node *stack);
+int	stack_size(t_stack_node *stack);
+bool is_sorted(t_stack_node *stack);
 
 t_stack_node	*find_last_node(t_stack_node *head);
 t_stack_node	*find_min(t_stack_node *stack);
@@ -131,23 +130,23 @@ void	rrr(t_stack_node **a, t_stack_node **b, t_config *config);
 /*                               SORT UTILS                                   */
 /* ************************************************************************** */
 
-void			assign_final_index(t_stack_node *stack);
-void			rotate_to_top(t_stack_node **stack, int value,
-					char stack_name, t_config *config);
+void	assign_final_index(t_stack_node *stack);
+void rotate_to_top(t_stack_node * *stack, int value,
+	char	stack_name, t_config *config);
 
-void			set_above_median(t_stack_node *stack,
-					t_stack_node *curr);
-void			set_push_price(t_stack_node *a,
-					t_stack_node *b,
-					t_stack_node *curr);
-void			set_cheapest(t_stack_node *stack);
+void set_above_median(t_stack_node * stack,
+	t_stack_node	*curr);
+void set_push_price(t_stack_node * a,
+	t_stack_node	*b,
+t_stack_node	*curr);
+void	set_cheapest(t_stack_node *stack);
 
-int				find_position(t_stack_node *stack, int value);
-t_stack_node	*find_closest_chunk_node(t_stack_node *stack,
-					int start, int end);
+int	find_position(t_stack_node *stack, int value);
+t_stack_node * find_closest_chunk_node(t_stack_node * stack,
+	int	start, int end);
 t_stack_node	*find_max_index(t_stack_node *stack);
-t_stack_node	*set_target_node(t_stack_node *a,
-					t_stack_node *curr);
+t_stack_node * set_target_node(t_stack_node * a,
+	t_stack_node	*curr);
 t_stack_node	*get_cheapest(t_stack_node *stack);
 
 /* ************************************************************************** */
@@ -184,14 +183,13 @@ void	config_init(t_config *config);
 /* ************************************************************************** */
 
 void	error(void);
-void	error_free(t_stack_node **a,
-			char **args,
-			t_config *config);
+void error_free(t_stack_node * *a,
+	char	**args,
+t_config	*config);
 
 void	free_matrix(char **args);
 
-int		error_syntax(char *str_nbr);
-int		error_repetition(t_stack_node *a, int nbr);
-
+int	error_syntax(char *str_nbr);
+int	error_repetition(t_stack_node *a, int nbr);
 
 #endif

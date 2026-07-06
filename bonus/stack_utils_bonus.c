@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   stack_utils_bonus.c                               :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:49:38 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:49:38 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap_bonus.h"
 
 t_stack_node	*find_last_node(t_stack_node *head)
@@ -18,7 +30,7 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 		return (0);
 	while (s1[i] && s2[i] && s1[i] == s2[i] && i < (n - 1))
 		i++;
-	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+	return ((unsigned char) s1[i] - (unsigned char) s2[i]);
 }
 
 char	*ft_strdup(char *s)
@@ -50,9 +62,9 @@ long	ft_atol(const char *str)
 	isneg = 1;
 	i = 0;
 	while (str[i] && (str[i] == ' ' || str[i] == '\t'
-			|| str[i] == '\n' || str[i] == '\r'
-			|| str[i] == '\v' || str[i] == '\f'))
-		i++;
+				|| str[i] == '\n' || str[i] == '\r'
+	|| str[i] == '\v' || str[i] == '\f'))
+	i++;
 	if (str[i] == '+')
 		i++;
 	else if (str[i] == '-')
@@ -68,7 +80,7 @@ long	ft_atol(const char *str)
 	return (num * isneg);
 }
 
-bool	append_node(t_stack_node **stack, int nbr)
+bool append_node(t_stack_node * *stack, int nbr)
 {
 	t_stack_node	*node;
 	t_stack_node	*last_node;

@@ -1,21 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   benchmark.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/20 13:28:28 by gleccia           #+#    #+#             */
-/*   Updated: 2026/07/03 15:21:46 by mgiustin         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   benchmark.c                                       :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/06/20 13:28:28 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:51:58 by mgiustin        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void   print_str(char *str)
+void	print_str(char *str)
 {
-	int i;
-	
+	int	i;
+
 	i = 0;
 	while (str[i])
 	{
@@ -24,44 +24,43 @@ void   print_str(char *str)
 	}
 }
 
-void    print_nbr(int n)
+void	print_nbr(int n)
 {
-	long num;
-	char u;
+	long	num;
+	char	u;
 
 	num = n;
 	if (num < 0)
 	{
 		write(2, "-", 1);
-		num =  -num;
+		num = -num;
 	}
 	if (num > 9)
 	{
 		print_nbr(num / 10);
 	}
 	u = (num % 10) + '0';
-	write (2, &u, 1);
+	write(2, &u, 1);
 }
 
-void    print_disorder_percent(t_config *config)
+void	print_disorder_percent(t_config *config)
 {
 	double	disorder;
-	int	int_part;
-	int	dec_part;
-//ex: 0.1342 -> *100 = 13.42 -> int= 13 -> 13.42 - int= 0.42 -> 0.42 * 100= 42
+	int		int_part;
+	int		dec_part;
+
 	disorder = config->disorder * 100.0;
-	int_part = (int)disorder;
+	int_part = (int) disorder;
 	dec_part = (int)((disorder - int_part) * 100.0 + 0.5);
 	if (dec_part < 0)
 		dec_part = -dec_part;
-print_str("Initial Disorder: ");
+	print_str("Initial Disorder: ");
 	print_nbr(int_part);
-print_str(".");
-//check not to lose 0 before digit
+	print_str(".");
 	if (dec_part < 10)
-	print_str("0");
+		print_str("0");
 	print_nbr(dec_part);
-print_str("%\n");
+	print_str("%\n");
 }
 
 void	print_benchmark(t_config *config)
@@ -69,10 +68,7 @@ void	print_benchmark(t_config *config)
 	if (!config || config->bench == false)
 		return ;
 	print_str("\n========== PUSH_SWAP BENCHMARK ==========\n");
-	
-	// Call to new function to print the strategy used
 	print_bench_strategy(config);
-	
 	print_disorder_percent(config);
 	print_str("Total Operations: ");
 	print_nbr(config->total_ops);
@@ -105,4 +101,3 @@ Detailed Operations Breakdown:
 • rra: 0  • rrb: 0  • rrr: 0
 =========================================
 */
-

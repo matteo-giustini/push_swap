@@ -1,22 +1,34 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   split_bonus.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:49:31 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:49:31 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap_bonus.h"
 
-int count_words(char *s, char c)
+int	count_words(char *s, char c)
 {
-    int i;
-    int words;
+	int	i;
+	int	words;
 
-    i = 0;
-    words = 0;
-    while (s[i])
-    {
-        while (s[i] && s[i] == c)
-            i++;
-        if (s[i])
-            words++;
-        while (s[i] && s[i] != c)
-            i++;
-    }
-    return (words);
+	i = 0;
+	words = 0;
+	while (s[i])
+	{
+		while (s[i] && s[i] == c)
+			i++;
+		if (s[i])
+			words++;
+		while (s[i] && s[i] != c)
+			i++;
+	}
+	return (words);
 }
 
 char	*ft_substr(char *s, int start, int len)
@@ -71,20 +83,19 @@ void	fill_words(char **mtrx, char *s, char c)
 	mtrx[j] = NULL;
 }
 
-char **split (char *s, char c)
+char	**split(char *s, char c)
 {
-    int dim;
-    char **mtrx;
+	int		dim;
+	char	**mtrx;
 
-    if (!s)
-        return NULL;
-    dim = count_words(s, c);
-    mtrx = malloc(sizeof(char *) * (dim + 1));
-    if (!mtrx)
-        return NULL;
-    fill_words(mtrx, s, c);
+	if (!s)
+		return (NULL);
+	dim = count_words(s, c);
+	mtrx = malloc(sizeof(char *) * (dim + 1));
 	if (!mtrx)
-		return(NULL);
-    return (mtrx);
+		return (NULL);
+	fill_words(mtrx, s, c);
+	if (!mtrx)
+		return (NULL);
+	return (mtrx);
 }
-

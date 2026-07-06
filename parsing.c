@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   parsing.c                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:50:14 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:50:14 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-bool	check_empty_args(int argc, char **argv)
+bool check_empty_args(int argc, char * *argv)
 {
 	int	i;
 
@@ -11,7 +23,7 @@ bool	check_empty_args(int argc, char **argv)
 			return (false);
 		i++;
 	}
-    return(true);
+	return (true);
 }
 
 char	*ft_strjoin(char *s1, char *s2)
@@ -65,24 +77,24 @@ char	*join_argv(int argc, char **argv)
 	return (joined);
 }
 
-void parse(int argc, char **argv, t_stack_node **a, t_config *config)
+void	parse(int argc, char **argv, t_stack_node **a, t_config *config)
 {
-    char *str_args;
-    char **args;
+	char	*str_args;
+	char	**args;
 
-    args = NULL;
-    if (!check_empty_args(argc, argv))
-        error_free(a, NULL, config);
-    str_args = join_argv(argc, argv);
-    if (!str_args)
-        error_free(a, args, config);
-    args = split(str_args, ' ');
-    free(str_args);
-    if (!args)
-        error_free(a, args, config);
-    if (!parse_flags(args, config))
-        error_free(a, args, config);
-    if (!stack_init(a, args))
-        error_free(a, args, config);
-    free_matrix(args);
+	args = NULL;
+	if (!check_empty_args(argc, argv))
+		error_free(a, NULL, config);
+	str_args = join_argv(argc, argv);
+	if (!str_args)
+		error_free(a, args, config);
+	args = split(str_args, ' ');
+	free(str_args);
+	if (!args)
+		error_free(a, args, config);
+	if (!parse_flags(args, config))
+		error_free(a, args, config);
+	if (!stack_init(a, args))
+		error_free(a, args, config);
+	free_matrix(args);
 }

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   operation_controller_bonus.c                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:49:25 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:49:25 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap_bonus.h"
 
 static bool	first_check_move(char *op, t_stack_node **a, t_stack_node **b)
@@ -45,7 +57,7 @@ static bool	make_op(char *op, t_stack_node **a, t_stack_node **b)
 	return (false);
 }
 
-bool	is_sorted(t_stack_node *stack)
+bool is_sorted(t_stack_node *stack)
 {
 	if (!stack)
 		return (true);
@@ -60,8 +72,8 @@ bool	is_sorted(t_stack_node *stack)
 
 bool move_stack(t_stack_node **a)
 {
-	t_stack_node *b;
-	char         *op;
+	t_stack_node	*b;
+	char			*op;
 
 	if (!a || !*a)
 		return (false);

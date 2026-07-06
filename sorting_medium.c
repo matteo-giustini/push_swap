@@ -1,9 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   sorting_medium.c                                  :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:50:22 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:50:22 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-// optimization of chunk size for a better movements number 
-int ft_chunk_size(int size)
+// optimization of chunk size for a better movements number
+
+int	ft_chunk_size(int size)
 {
-	int chunk_size;
+	int	chunk_size;
 
 	if (size <= 4)
 		chunk_size = 4;
@@ -15,7 +28,6 @@ int ft_chunk_size(int size)
 		chunk_size = size / 15;
 	return (chunk_size);
 }
-
 
 static void	push_chunks(t_stack_node **a, t_stack_node **b, int chunk_size, t_config *config)
 {
@@ -36,9 +48,9 @@ static void	push_chunks(t_stack_node **a, t_stack_node **b, int chunk_size, t_co
 	}
 }
 
-static void	restore_stack(t_stack_node **a,
-					t_stack_node **b,
-					t_config *config)
+static void restore_stack(t_stack_node * *a,
+	t_stack_node	**b,
+t_config	*config)
 {
 	t_stack_node	*max;
 
@@ -58,7 +70,7 @@ void	chunk_sort(t_stack_node **a, t_config *config)
 	config->complexity = SORT_CHUNK;
 	if (!a || !*a || is_sorted(*a))
 		return ;
-	if(stack_size(*a) <= 3)
+	if (stack_size(*a) <= 3)
 	{
 		sort_small(a, config);
 		return ;

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   sorting_simple.c                                  :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:50:23 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:50:23 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	selection_sort(t_stack_node **a, t_config *config)
@@ -8,7 +20,7 @@ void	selection_sort(t_stack_node **a, t_config *config)
 	config->complexity = SORT_SELECTION;
 	if (!a || !*a || is_sorted(*a))
 		return ;
-	if(stack_size(*a) <= 3)
+	if (stack_size(*a) <= 3)
 	{
 		sort_small(a, config);
 		return ;

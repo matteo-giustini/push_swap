@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   main.c                                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:50:11 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:50:11 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	main(int argc, char **argv)
@@ -6,7 +18,7 @@ int	main(int argc, char **argv)
 	t_config		*config;
 
 	if (argc == 1)
-		return(0);
+		return (0);
 	a = malloc(sizeof(t_stack_node *));
 	config = malloc(sizeof(t_config));
 	*a = NULL;

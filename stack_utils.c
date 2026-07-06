@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   stack_utils.c                                     :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:50:27 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:50:27 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 t_stack_node	*find_last_node(t_stack_node *head)
@@ -9,8 +21,7 @@ t_stack_node	*find_last_node(t_stack_node *head)
 	return (head);
 }
 
-
-bool	append_node(t_stack_node **stack, int nbr)
+bool append_node(t_stack_node * *stack, int nbr)
 {
 	t_stack_node	*node;
 	t_stack_node	*last_node;
@@ -36,7 +47,7 @@ bool	append_node(t_stack_node **stack, int nbr)
 	return (true);
 }
 
-bool	is_sorted(t_stack_node *stack)
+bool is_sorted(t_stack_node *stack)
 {
 	if (!stack)
 		return (true);
@@ -49,12 +60,12 @@ bool	is_sorted(t_stack_node *stack)
 	return (true);
 }
 
-t_stack_node *find_min(t_stack_node *stack)
+t_stack_node	*find_min(t_stack_node *stack)
 {
-	t_stack_node *min;
+	t_stack_node	*min;
 
 	if (!stack)
-    	return (NULL);
+		return (NULL);
 	min = stack;
 	while (stack)
 	{
@@ -65,12 +76,12 @@ t_stack_node *find_min(t_stack_node *stack)
 	return (min);
 }
 
-t_stack_node *find_max(t_stack_node *stack)
+t_stack_node	*find_max(t_stack_node *stack)
 {
-	t_stack_node *max;
+	t_stack_node	*max;
 
 	if (!stack)
-    	return (NULL);
+		return (NULL);
 	max = stack;
 	while (stack)
 	{
@@ -81,18 +92,17 @@ t_stack_node *find_max(t_stack_node *stack)
 	return (max);
 }
 
-
-int stack_size(t_stack_node *stack)
+int	stack_size(t_stack_node *stack)
 {
-	int count;
+	int	count;
 
-	if(!stack)
-		return 0;
+	if (!stack)
+		return (0);
 	count = 0;
 	while (stack)
 	{
 		count++;
 		stack = stack->next;
 	}
-	return(count);
+	return (count);
 }

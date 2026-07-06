@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   command_revrotate_bonus.c                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:49:02 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:49:02 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap_bonus.h"
 
 static void	rev_rotate(t_stack_node **stack)
@@ -8,17 +20,13 @@ static void	rev_rotate(t_stack_node **stack)
 
 	if (!stack || !*stack || !(*stack)->next)
 		return ;
-
 	first = *stack;
 	last = find_last_node(*stack);
 	before_last = last->prev;
-
 	before_last->next = NULL;
 	last->prev = NULL;
-
 	last->next = first;
 	first->prev = last;
-
 	*stack = last;
 }
 

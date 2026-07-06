@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   sorting_utils.c                                   :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:50:25 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:50:25 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 //find the node index of a given value
@@ -60,18 +72,18 @@ void	rotate_to_top(t_stack_node **stack, int value, char stack_name, t_config *c
 
 t_stack_node	*find_max_index(t_stack_node *stack)
 {
-    t_stack_node *curr;
-    int max_index;
+	t_stack_node	*curr;
+	int				max_index;
 
-    if (!stack)
-        return NULL;
-    curr = stack;
-    max_index = stack_size(stack) - 1;
-    while (curr)
-    {
-        if (curr->final_index == max_index)
-            return (curr);
-        curr = curr->next;
-    }
-    return NULL;
+	if (!stack)
+		return (NULL);
+	curr = stack;
+	max_index = stack_size(stack) - 1;
+	while (curr)
+	{
+		if (curr->final_index == max_index)
+			return (curr);
+		curr = curr->next;
+	}
+	return (NULL);
 }

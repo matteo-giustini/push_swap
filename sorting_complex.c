@@ -1,18 +1,30 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   sorting_complex.c                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:50:20 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:50:20 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	push_to_b(t_stack_node **a, t_stack_node **b, t_config *config)
 {
-	int size;
+	int	size;
 
 	size = stack_size(*a);
 	while (size-- > 3)
 		pb(a, b, config);
 }
 
-void update_nodes(t_stack_node *a, t_stack_node *b)
+void	update_nodes(t_stack_node *a, t_stack_node *b)
 {
-	t_stack_node *curr;
-	
+	t_stack_node	*curr;
+
 	curr = b;
 	while (curr)
 	{
@@ -26,11 +38,11 @@ void update_nodes(t_stack_node *a, t_stack_node *b)
 
 void	move_cheapest(t_stack_node **a, t_stack_node **b, t_config *config)
 {
-	t_stack_node *cheapest_node;
+	t_stack_node	*cheapest_node;
 
 	cheapest_node = get_cheapest(*b);
 	if (!cheapest_node)
-    	return ;
+		return ;
 	if (cheapest_node->above_median && cheapest_node->target_node->above_median)
 	{
 		while (*b != cheapest_node && *a != cheapest_node->target_node)
@@ -58,8 +70,8 @@ void	min_on_top(t_stack_node **a, t_config *config)
 
 void	turk_sort(t_stack_node **a, t_config *config)
 {
-	t_stack_node *b;
-	int	size;
+	t_stack_node	*b;
+	int				size;
 
 	config->complexity = SORT_TURK;
 	if (!a || !*a || is_sorted(*a))

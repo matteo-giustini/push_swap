@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   error_handling_bonus.c                            :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:49:11 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:49:11 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap_bonus.h"
 
 void	free_matrix(char **args)
@@ -17,20 +29,20 @@ void	error_free(t_stack_node **a, char **args)
 	free_stack(a);
 	free(a);
 	free_matrix(args);
-    write(2, "Error\n", 6);
+	write(2, "Error\n", 6);
 	exit(1);
 }
 
 int	error_syntax(char *str_nbr)
 {
 	if (!(*str_nbr == '+'
-			|| *str_nbr == '-'
-			|| (*str_nbr >= '0' && *str_nbr <= '9')))
-		return (1);
+				|| *str_nbr == '-'
+	|| (*str_nbr >= '0' && *str_nbr <= '9')))
+	return (1);
 	if ((*str_nbr == '+'
-			|| *str_nbr == '-')
-		&& !(str_nbr[1] >= '0' && str_nbr[1] <= '9'))
-		return (1);
+				|| *str_nbr == '-')
+	&& !(str_nbr[1] >= '0' && str_nbr[1] <= '9'))
+	return (1);
 	while (*++str_nbr)
 	{
 		if (!(*str_nbr >= '0' && *str_nbr <= '9'))
@@ -38,7 +50,6 @@ int	error_syntax(char *str_nbr)
 	}
 	return (0);
 }
-
 
 int	error_repetition(t_stack_node *a, int nbr)
 {
@@ -52,7 +63,6 @@ int	error_repetition(t_stack_node *a, int nbr)
 	}
 	return (0);
 }
-
 
 void	free_stack(t_stack_node **a)
 {

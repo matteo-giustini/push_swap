@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   command_swap.c                                    :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:50:06 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:50:06 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 static void	swap(t_stack_node **stack)
@@ -9,15 +21,12 @@ static void	swap(t_stack_node **stack)
 		return ;
 	first = *stack;
 	second = first->next;
-
 	first->next = second->next;
 	if (second->next)
 		second->next->prev = first;
-
 	second->prev = NULL;
 	second->next = first;
 	first->prev = second;
-
 	*stack = second;
 }
 

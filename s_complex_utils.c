@@ -1,33 +1,45 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   s_complex_utils.c                                 :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:50:16 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:50:16 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 t_stack_node	*set_target_node(t_stack_node *a, t_stack_node *curr)
 {
-    t_stack_node *target;
-    t_stack_node *temp;
+	t_stack_node	*target;
+	t_stack_node	*temp;
 
-    if (!a || !curr)
-        return NULL;
-    target = NULL;
-    temp = a;
-    while(temp)
-    {
-        if (temp->nb > curr->nb)
-            if(!target || target->nb > temp->nb)
-                target = temp;
-        temp = temp->next;
-    }
-    if (!target)
-        target = find_min(a);
-    return (target);
+	if (!a || !curr)
+		return (NULL);
+	target = NULL;
+	temp = a;
+	while (temp)
+	{
+		if (temp->nb > curr->nb)
+			if (!target || target->nb > temp->nb)
+			target = temp;
+		temp = temp->next;
+	}
+	if (!target)
+		target = find_min(a);
+	return (target);
 }
 
-void set_above_median(t_stack_node *stack, t_stack_node *curr)
+void	set_above_median(t_stack_node *stack, t_stack_node *curr)
 {
-    int position;
-    int size;
+	int	position;
+	int	size;
 
-    position = find_position(stack, curr->nb);
-    curr->position = position;
+	position = find_position(stack, curr->nb);
+	curr->position = position;
 	size = stack_size(stack);
 	if (position <= size / 2)
 		curr->above_median = true;
@@ -38,7 +50,7 @@ void set_above_median(t_stack_node *stack, t_stack_node *curr)
 void	set_push_price(t_stack_node *a, t_stack_node *b, t_stack_node *curr)
 {
 	int	price_b;
-    int price_a;
+	int	price_a;
 
 	set_above_median(a, curr->target_node);
 	if (curr->above_median)

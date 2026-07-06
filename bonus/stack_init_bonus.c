@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                       :::      ::::::::    */
+/*   stack_init_bonus.c                                :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/07/06 16:49:34 by mgiustin         #+#    #+#              */
+/*   Updated: 2026/07/06 16:49:34 by mgiustin        ###   ########.fr        */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap_bonus.h"
 
-bool	check_empty_args(int argc, char **argv)
+bool check_empty_args(int argc, char * *argv)
 {
 	int	i;
 
@@ -11,7 +23,7 @@ bool	check_empty_args(int argc, char **argv)
 			return (false);
 		i++;
 	}
-    return(true);
+	return (true);
 }
 
 static int	append(char **joined, char *str)
@@ -46,7 +58,7 @@ char	*join_argv(int argc, char **argv)
 	return (joined);
 }
 
-bool	stack_init(t_stack_node **a, char **args)
+bool stack_init(t_stack_node * *a, char * *args)
 {
 	long	nbr;
 	int		i;
@@ -55,34 +67,35 @@ bool	stack_init(t_stack_node **a, char **args)
 	while (args[i])
 	{
 		if (error_syntax(args[i]))
-			return false;
+			return (false);
 		nbr = ft_atol(args[i]);
 		if (nbr > INT_MAX || nbr < INT_MIN)
-			return false;
-		if (error_repetition(*a, (int)nbr))
-			return false;
-		if (!append_node(a, (int)nbr))
+			return (false);
+		if (error_repetition(*a, (int) nbr))
+			return (false);
+		if (!append_node(a, (int) nbr))
 			return (false);
 		i++;
 	}
-	return(true);
+	return (true);
 }
-void parse(int argc, char **argv, t_stack_node **a)
-{
-    char *str_args;
-    char **args;
 
-    args = NULL;
-    if (!check_empty_args(argc, argv))
-        error_free(a, NULL);
-    str_args = join_argv(argc, argv);
-    if (!str_args)
-        error_free(a, args);
-    args = split(str_args, ' ');
-    free(str_args);
-    if (!args)
-        error_free(a, args);
-    if (!stack_init(a, args))
-        error_free(a, args);
-    free_matrix(args);
+void	parse(int argc, char **argv, t_stack_node **a)
+{
+	char	*str_args;
+	char	**args;
+
+	args = NULL;
+	if (!check_empty_args(argc, argv))
+		error_free(a, NULL);
+	str_args = join_argv(argc, argv);
+	if (!str_args)
+		error_free(a, args);
+	args = split(str_args, ' ');
+	free(str_args);
+	if (!args)
+		error_free(a, args);
+	if (!stack_init(a, args))
+		error_free(a, args);
+	free_matrix(args);
 }

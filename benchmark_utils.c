@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   benchmark_utils.c                                 :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/06/22 17:08:29 by mgiustin         #+#    #+#              */
-/*   Updated: 2026/07/06 16:49:56 by mgiustin        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   benchmark_utils.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/06/22 17:08:29 by mgiustin          #+#    #+#             */
+/*   Updated: 2026/07/07 15:33:25 by mgiustin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,11 @@ void	print_bench_strategy(t_config *config)
 	{
 		print_str("STRAT_ADAPTIVE ");
 		if (config->complexity == SORT_SELECTION)
-			print_str("(Selection sort)\n");
+			print_str("O(n²)\n");
 		else if (config->complexity == SORT_CHUNK)
-			print_str("Chunk sort\n");
+			print_str("O(n√n)\n");
 		else if (config->complexity == SORT_TURK)
-			print_str("Turk_sort\n");
+			print_str("O(n log n)\n");
 	}
 	else if (config->strategy == STRAT_SIMPLE)
 		print_str("STRAT_SIMPLE\n");

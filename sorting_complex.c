@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   sorting_complex.c                                 :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/07/06 16:50:20 by mgiustin         #+#    #+#              */
-/*   Updated: 2026/07/06 16:50:20 by mgiustin        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   sorting_complex.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/06 16:50:20 by mgiustin          #+#    #+#             */
+/*   Updated: 2026/07/07 13:55:42 by mgiustin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,8 @@ void	move_cheapest(t_stack_node **a, t_stack_node **b, t_config *config)
 		while (*b != cheapest_node && *a != cheapest_node->target_node)
 			rr(a, b, config);
 	}
-	else if (!cheapest_node->above_median && !cheapest_node->target_node->above_median)
+	else if (!cheapest_node->above_median
+		&& !cheapest_node->target_node->above_median)
 	{
 		while (*b != cheapest_node && *a != cheapest_node->target_node)
 			rrr(a, b, config);

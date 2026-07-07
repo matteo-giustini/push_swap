@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   utils.c                                           :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/07/06 16:50:28 by mgiustin         #+#    #+#              */
-/*   Updated: 2026/07/06 16:50:28 by mgiustin        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/06 16:50:28 by mgiustin          #+#    #+#             */
+/*   Updated: 2026/07/07 14:09:24 by mgiustin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,9 +47,9 @@ long	ft_atol(const char *str)
 	isneg = 1;
 	i = 0;
 	while (str[i] && (str[i] == ' ' || str[i] == '\t'
-				|| str[i] == '\n' || str[i] == '\r'
-	|| str[i] == '\v' || str[i] == '\f'))
-	i++;
+			|| str[i] == '\n' || str[i] == '\r'
+			|| str[i] == '\v' || str[i] == '\f'))
+		i++;
 	if (str[i] == '+')
 		i++;
 	else if (str[i] == '-')
@@ -63,43 +63,6 @@ long	ft_atol(const char *str)
 		i++;
 	}
 	return (num * isneg);
-}
-
-//writes the OPeration and increments the log-counters
-
-void	write_op(char *op, t_config *config)
-{
-	write(1, op, ft_strlen(op));
-	//writes the funciton on screen and \n
-	write(1, "\n", 1);
-	if (config && config->bench) //if switch=ON and exists
-	{
-		//compares and OP++ the one it's used
-		config->total_ops++;
-		//stacking count is better than final sum
-		if (ft_strncmp(op, "sa", 3) == 0) //4 = "r r r \0" max to check
-			config->sa_count++;
-		else if (ft_strncmp(op, "sb", 3) == 0)
-			config->sb_count++;
-		else if (ft_strncmp(op, "ss", 3) == 0)
-			config->ss_count++;
-		else if (ft_strncmp(op, "pa", 3) == 0)
-			config->pa_count++;
-		else if (ft_strncmp(op, "pb", 3) == 0)
-			config->pb_count++;
-		else if (ft_strncmp(op, "ra", 3) == 0)
-			config->ra_count++;
-		else if (ft_strncmp(op, "rb", 3) == 0)
-			config->rb_count++;
-		else if (ft_strncmp(op, "rr", 3) == 0)
-			config->rr_count++;
-		else if (ft_strncmp(op, "rra", 4) == 0)
-			config->rra_count++;
-		else if (ft_strncmp(op, "rrb", 4) == 0)
-			config->rrb_count++;
-		else if (ft_strncmp(op, "rrr", 4) == 0)
-			config->rrr_count++;
-	}
 }
 
 char	*ft_strdup(char *s)

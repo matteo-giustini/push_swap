@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   init_stack.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/07/06 16:50:10 by mgiustin         #+#    #+#              */
-/*   Updated: 2026/07/06 16:50:10 by mgiustin        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   init_stack.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/06 16:50:10 by mgiustin          #+#    #+#             */
+/*   Updated: 2026/07/07 11:53:04 by mgiustin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	config_init(t_config *config)
 	config->rrr_count = 0;
 }
 
-bool flag_check(char * arg, t_config * config)
+bool	flag_check(char *arg, t_config *config)
 {
 	if (ft_strncmp(arg, "--simple", 11) == 0)
 		config->strategy = STRAT_SIMPLE;
@@ -47,7 +47,7 @@ bool flag_check(char * arg, t_config * config)
 	return (true);
 }
 
-bool parse_flags(char * *args, t_config * config)
+bool	parse_flags(char **args, t_config *config)
 {
 	int	i;
 
@@ -64,7 +64,7 @@ bool parse_flags(char * *args, t_config * config)
 	return (true);
 }
 
-bool stack_init(t_stack_node * *a, char * *args)
+bool	stack_init(t_stack_node **a, char **args)
 {
 	long	nbr;
 	int		i;

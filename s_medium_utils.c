@@ -39,7 +39,6 @@ static t_stack_node	*find_from_bottom(t_stack_node *stack, int start, int end)
 
 	curr = find_last_node(stack);
 	cost = 1;
-	//start from 1 because it takes 1 rra to move it to the top, to use pb
 	while (curr)
 	{
 		if (curr->final_index >= start && curr->final_index <= end)
@@ -53,8 +52,8 @@ static t_stack_node	*find_from_bottom(t_stack_node *stack, int start, int end)
 	return (NULL);
 }
 
-t_stack_node * find_closest_chunk_node(t_stack_node * stack,
-	int	start, int end)
+t_stack_node	*find_closest_chunk_node(t_stack_node *stack,
+			int start, int end)
 {
 	t_stack_node	*top;
 	t_stack_node	*bottom;

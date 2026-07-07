@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   parsing.c                                         :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/07/06 16:50:14 by mgiustin         #+#    #+#              */
-/*   Updated: 2026/07/06 16:50:14 by mgiustin        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   parsing.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/06 16:50:14 by mgiustin          #+#    #+#             */
+/*   Updated: 2026/07/07 11:54:28 by mgiustin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-bool check_empty_args(int argc, char * *argv)
+bool	check_empty_args(int argc, char **argv)
 {
 	int	i;
 

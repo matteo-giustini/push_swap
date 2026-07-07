@@ -57,7 +57,7 @@ static bool	make_op(char *op, t_stack_node **a, t_stack_node **b)
 	return (false);
 }
 
-bool is_sorted(t_stack_node *stack)
+bool	is_sorted(t_stack_node *stack)
 {
 	if (!stack)
 		return (true);
@@ -70,7 +70,7 @@ bool is_sorted(t_stack_node *stack)
 	return (true);
 }
 
-bool move_stack(t_stack_node **a)
+bool	move_stack(t_stack_node **a)
 {
 	t_stack_node	*b;
 	char			*op;

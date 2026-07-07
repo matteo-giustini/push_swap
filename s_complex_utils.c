@@ -25,7 +25,7 @@ t_stack_node	*set_target_node(t_stack_node *a, t_stack_node *curr)
 	{
 		if (temp->nb > curr->nb)
 			if (!target || target->nb > temp->nb)
-			target = temp;
+				target = temp;
 		temp = temp->next;
 	}
 	if (!target)

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   error_handling_bonus.c                            :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/07/06 16:49:11 by mgiustin         #+#    #+#              */
-/*   Updated: 2026/07/06 16:49:11 by mgiustin        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   error_handling_bonus.c                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/06 16:49:11 by mgiustin          #+#    #+#             */
+/*   Updated: 2026/07/07 14:17:29 by mgiustin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,13 +36,13 @@ void	error_free(t_stack_node **a, char **args)
 int	error_syntax(char *str_nbr)
 {
 	if (!(*str_nbr == '+'
-				|| *str_nbr == '-'
-	|| (*str_nbr >= '0' && *str_nbr <= '9')))
-	return (1);
+			|| *str_nbr == '-'
+			|| (*str_nbr >= '0' && *str_nbr <= '9')))
+		return (1);
 	if ((*str_nbr == '+'
-				|| *str_nbr == '-')
-	&& !(str_nbr[1] >= '0' && str_nbr[1] <= '9'))
-	return (1);
+			|| *str_nbr == '-')
+		&& !(str_nbr[1] >= '0' && str_nbr[1] <= '9'))
+		return (1);
 	while (*++str_nbr)
 	{
 		if (!(*str_nbr >= '0' && *str_nbr <= '9'))

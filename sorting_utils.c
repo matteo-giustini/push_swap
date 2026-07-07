@@ -33,7 +33,8 @@ int	find_position(t_stack_node *stack, int value)
 
 /* Rotate the stack using the shortest path.*/
 
-static void	rotate_up(t_stack_node **stack, int moves, char stack_name, t_config *config)
+static void	rotate_up(t_stack_node **stack, int moves,
+	char stack_name, t_config *config)
 {
 	while (moves-- > 0)
 	{
@@ -44,7 +45,8 @@ static void	rotate_up(t_stack_node **stack, int moves, char stack_name, t_config
 	}
 }
 
-static void	rotate_down(t_stack_node **stack, int moves, char stack_name, t_config *config)
+static void	rotate_down(t_stack_node **stack, int moves,
+	char stack_name, t_config *config)
 {
 	while (moves-- > 0)
 	{
@@ -55,7 +57,8 @@ static void	rotate_down(t_stack_node **stack, int moves, char stack_name, t_conf
 	}
 }
 
-void	rotate_to_top(t_stack_node **stack, int value, char stack_name, t_config *config)
+void	rotate_to_top(t_stack_node **stack, int value,
+	char stack_name, t_config *config)
 {
 	int	position;
 	int	size;

@@ -29,7 +29,8 @@ int	ft_chunk_size(int size)
 	return (chunk_size);
 }
 
-static void	push_chunks(t_stack_node **a, t_stack_node **b, int chunk_size, t_config *config)
+static void	push_chunks(t_stack_node **a, t_stack_node **b,
+	int chunk_size, t_config *config)
 {
 	t_stack_node	*node;
 	int				i;
@@ -48,8 +49,8 @@ static void	push_chunks(t_stack_node **a, t_stack_node **b, int chunk_size, t_co
 	}
 }
 
-static void restore_stack(t_stack_node * *a,
-	t_stack_node	**b,
+static void	restore_stack(t_stack_node **a,
+	t_stack_node **b,
 t_config	*config)
 {
 	t_stack_node	*max;

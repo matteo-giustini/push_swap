@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   stack_utils_bonus.c                               :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: mgiustin <marvin@42.fr>                   #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/07/06 16:49:38 by mgiustin         #+#    #+#              */
-/*   Updated: 2026/07/06 16:49:38 by mgiustin        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   stack_utils_bonus.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mgiustin <mgiustin@student.42roma.it>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/06 16:49:38 by mgiustin          #+#    #+#             */
+/*   Updated: 2026/07/07 14:18:32 by mgiustin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,9 @@ long	ft_atol(const char *str)
 	isneg = 1;
 	i = 0;
 	while (str[i] && (str[i] == ' ' || str[i] == '\t'
-				|| str[i] == '\n' || str[i] == '\r'
-	|| str[i] == '\v' || str[i] == '\f'))
-	i++;
+			|| str[i] == '\n' || str[i] == '\r'
+			|| str[i] == '\v' || str[i] == '\f'))
+		i++;
 	if (str[i] == '+')
 		i++;
 	else if (str[i] == '-')
@@ -80,7 +80,7 @@ long	ft_atol(const char *str)
 	return (num * isneg);
 }
 
-bool append_node(t_stack_node * *stack, int nbr)
+bool	append_node(t_stack_node **stack, int nbr)
 {
 	t_stack_node	*node;
 	t_stack_node	*last_node;
